@@ -4,7 +4,7 @@ import 'package:foodie/core/router/routes.dart';
 import 'package:foodie/core/widgets/app_nav_bar.dart';
 import 'package:foodie/core/widgets/custom_app_bar.dart';
 import 'package:foodie/features/orders/data/models/order_state.dart';
-import 'package:foodie/features/orders/data/presentation/providers/order_notifier.dart';
+import 'package:foodie/features/orders/presentation/providers/order_notifier.dart';
 import 'package:foodie/features/orders/presentation/widgets/order_empty.dart';
 import 'package:foodie/features/orders/presentation/widgets/order_error.dart';
 import 'package:foodie/features/orders/presentation/widgets/order_loading.dart';

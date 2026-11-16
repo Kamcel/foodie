@@ -76,7 +76,7 @@ class FoodieTag extends StatelessWidget {
   Color _bg(BuildContext context) => switch (variant) {
         TagVariant.filled => color,
         TagVariant.outlined => Colors.transparent,
-        TagVariant.soft => color.withOpacity(0.12),
+        TagVariant.soft => color.withValues(alpha: 0.12),
       };
 
   Color _fg(BuildContext context) => switch (variant) {

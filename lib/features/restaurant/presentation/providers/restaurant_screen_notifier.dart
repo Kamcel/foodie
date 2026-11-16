@@ -36,6 +36,7 @@ class RestaurantScreenNotifier extends _$RestaurantScreenNotifier {
   CuisineType? get activeCategory => selectedCuisineType;
   Set<RefinementType> get activeRefinement => selectedRefinement;
   List<String> get recentSearches => _recentSearch;
+  SortBy? get selectedSortBy => _selectedSortBy;
 
   void addRecentSearch(String query) {
     /// 1. if search is found add to top
@@ -205,6 +206,20 @@ class RestaurantScreenNotifier extends _$RestaurantScreenNotifier {
     if (_selectedPriceRange != null) {
       result =
           result.where((r) => r.priceRange == _selectedPriceRange).toList();
+    }
+
+    if (_selectedSortBy != null) {
+      switch (_selectedSortBy!) {
+        case SortBy.rating:
+          result.sort((a, b) => b.rating.compareTo(a.rating));
+          break;
+        case SortBy.fastest:
+          result.sort((a, b) => a.deliveryTimeMin.compareTo(b.deliveryTimeMin));
+          break;
+        case SortBy.nearest:
+          result.sort((a, b) => a.deliveryRadiusKm.compareTo(b.deliveryRadiusKm));
+          break;
+      }
     }
 
     return result;

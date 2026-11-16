@@ -54,6 +54,7 @@ class _Step3HomeAddressState extends ConsumerState<Step3HomeAddress> {
       if (permission == LocationPermission.denied) {
         permission = await Geolocator.requestPermission();
         if (permission == LocationPermission.denied) {
+          if (!mounted) return;
           AppSnackbar.show(context,
               message: 'Location permission denied', type: SnackbarType.error);
           return;
@@ -61,6 +62,7 @@ class _Step3HomeAddressState extends ConsumerState<Step3HomeAddress> {
       }
 
       if (permission == LocationPermission.deniedForever) {
+        if (!mounted) return;
         AppSnackbar.show(context,
             message:
                 'Location permission permanently denied. Enable it in settings.',
@@ -79,10 +81,11 @@ class _Step3HomeAddressState extends ConsumerState<Step3HomeAddress> {
 
       if (placemarks.isNotEmpty) {
         final place = placemarks.first;
-        final street = '${place.street ?? ''}';
+        final street = place.street ?? '';
         final fullAddress =
             '${place.street}, ${place.locality}, ${place.administrativeArea}, ${place.country}';
 
+        if (!mounted) return;
         setState(() {
           _detectedAddress = fullAddress;
           _streetController.text = street;
@@ -92,11 +95,14 @@ class _Step3HomeAddressState extends ConsumerState<Step3HomeAddress> {
         ref.read(profileProvider.notifier).updateStreet(street);
       }
     } catch (e) {
+      if (!mounted) return;
       AppSnackbar.show(context,
           message: 'Could not get location. Try again.',
           type: SnackbarType.error);
     } finally {
-      setState(() => _isLocating = false);
+      if (mounted) {
+        setState(() => _isLocating = false);
+      }
     }
   }
 

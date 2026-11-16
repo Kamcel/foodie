@@ -7,7 +7,6 @@ import 'package:foodie/core/widgets/app_button.dart';
 import 'package:foodie/core/widgets/app_snackbar.dart';
 import 'package:foodie/core/widgets/custom_app_bar.dart';
 import 'package:foodie/features/auth/data/models/auth_state.dart';
-import 'package:foodie/features/auth/data/models/otp_args.dart';
 import 'package:foodie/features/auth/presentation/providers/auth_notifier.dart';
 import 'package:go_router/go_router.dart';
 

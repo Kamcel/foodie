@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'package:flutter/foundation.dart';
 import 'package:foodie/features/cart/data/model/cart_item.dart';
 import 'package:foodie/features/orders/data/models/order.dart';
 import 'package:foodie/features/orders/data/models/order_state.dart';
@@ -35,41 +37,74 @@ class OrderNotifier extends _$OrderNotifier {
     }
   }
 
+  // SIMULATED CHECKOUT PIPELINE
+  Future<void> checkoutCartToActiveOrder(Order newOrder) async {
+    final List<Order> currentOrders = state.maybeWhen(
+      success: (orders) => orders,
+      orElse: () => [],
+    );
+
+    final updatedOrders = [newOrder, ...currentOrders];
+    state = OrderState.success(orders: updatedOrders);
+
+    try {
+      await _repository.storage.savedOrders(updatedOrders);
+      debugPrint('OrderNotifier: Active order cached successfully.');
+      _startSimulatedDeliveryTimer(newOrder.id);
+    } catch (e) {
+      debugPrint('OrderNotifier error writing to local storage box: $e');
+    }
+  }
+
+  void _startSimulatedDeliveryTimer(String orderId) {
+    Future.delayed(const Duration(seconds: 30), () async {
+      if (state is! Success) return;
+      final currentState = state as Success;
+
+      final updatedOrders = currentState.orders.map((order) {
+        if (order.id == orderId) {
+          return order.copyWith(
+            status: OrderStatus.delivered,
+            estimatedDeliveryTime: 'Delivered',
+          );
+        }
+        return order;
+      }).toList();
+
+      state = currentState.copyWith(orders: updatedOrders);
+      await _repository.storage.savedOrders(updatedOrders);
+    });
+  }
+
   // 2. RATE ORDER
   Future<void> rateOrder(String orderId, int rating) async {
-    // G — Guard
     if (state is! Success) return;
-    // C — Cast
     final c = state as Success;
-    // L — Logic: SVTL — List→List (same length, one changed), Transform conditional, .map() with copyWith
     final updated = c.orders.map((order) {
       if (order.id == orderId) return order.copyWith(rating: rating);
       return order;
     }).toList();
-    // S — State
     state = c.copyWith(orders: updated);
+    await _repository.storage.savedOrders(updated);
   }
 
   // 3. CANCEL ORDER
   Future<void> cancelOrder(String orderId) async {
-    // G
     if (state is! Success) return;
-    // C
     final c = state as Success;
-    // L — SVTL: List→List (same length, one changed), Transform conditional, .map() with copyWith
     final updated = c.orders.map((order) {
-      if (order.id == orderId)
+      if (order.id == orderId) {
         return order.copyWith(status: OrderStatus.cancelled);
+      }
       return order;
     }).toList();
-    // S
     state = c.copyWith(orders: updated);
+    await _repository.storage.savedOrders(updated);
   }
 
   // 4. REORDER — returns items as CartItem list for Cart to consume
   List<CartItem> getReorderItems(String orderId) {
     if (state is! Success) return [];
-
     final c = state as Success;
     for (final order in c.orders) {
       if (order.id == orderId) {
@@ -91,7 +126,6 @@ class OrderNotifier extends _$OrderNotifier {
   List<Order> get activeOrders {
     if (state is! Success) return [];
     final c = state as Success;
-    // SVTL: List→List (shorter), Filter, .where().toList()
     return c.orders.where((o) => o.isActive).toList();
   }
 

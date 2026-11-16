@@ -11,7 +11,7 @@ class RestaurantReviewProgress extends StatelessWidget {
       {super.key, required this.restaurant, required this.reviews});
 
   double get _average => reviews.isEmpty
-      ? 0
+      ? restaurant.rating
       : reviews.map((r) => r.rating).reduce((a, b) => a + b) / reviews.length;
 
   int _countForStar(int star) =>
@@ -37,8 +37,7 @@ class RestaurantReviewProgress extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Text(restaurant.rating.toStringAsFixed(1),
-                    // _average.toStringAsFixed(1),
+                Text(_average.toStringAsFixed(1),
                     style: textTheme.displayLarge?.copyWith(fontSize: 100)),
                 //row of star
                 Row(

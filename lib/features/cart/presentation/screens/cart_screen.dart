@@ -9,7 +9,7 @@ import 'package:foodie/features/cart/presentation/widgets/cart_tile.dart';
 import 'package:foodie/features/cart/presentation/widgets/promo_section.dart';
 import 'package:foodie/features/orders/data/models/order.dart';
 import 'package:foodie/features/orders/data/models/order_status.dart';
-import 'package:foodie/features/orders/data/presentation/providers/order_notifier.dart';
+import 'package:foodie/features/orders/presentation/providers/order_notifier.dart';
 import 'package:go_router/go_router.dart';
 
 class CartScreen extends ConsumerStatefulWidget {
@@ -155,7 +155,6 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                               final currentCart = ref.read(cartProvider);
                               final orderNotifier =
                                   ref.read(orderProvider.notifier);
-                              final cartOrder = ref.read(cartProvider.notifier);
 
                               final dynamicOrderPayload = Order(
                                   id:

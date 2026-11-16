@@ -7,7 +7,6 @@ class DishEmpty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     return Center(
       child: Padding(
@@ -20,9 +19,9 @@ class DishEmpty extends StatelessWidget {
               height: 200,
               child: Lottie.asset('assets/animations/food.json', repeat: true),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: AppDimensions.spaceMD),
             Text('No dishes yet', style: textTheme.titleLarge),
-            SizedBox(height: 8),
+            const SizedBox(height: AppDimensions.spaceSM),
             Text('This restaurant hasn\'t added any dishes. Check back later!',
                 style: textTheme.bodyMedium, textAlign: TextAlign.center),
           ],

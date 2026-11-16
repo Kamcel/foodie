@@ -8,12 +8,13 @@ part 'menu_dish_notifier.g.dart';
 @riverpod
 class MenuDishNotifier extends _$MenuDishNotifier {
   final List<Dish> _allDishes = mockDishes;
-  DishCategory? _selcetedCategory;
+  DishCategory? _selectedCategory;
+  DishCategory? get selectedCategory => _selectedCategory;
 
   @override
   List<Dish> build() => _allDishes;
   void filterByCategory(DishCategory? category) {
-    _selcetedCategory = category;
+    _selectedCategory = category;
     if (category == null) {
       state = [..._allDishes];
     } else {

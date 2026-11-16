@@ -69,7 +69,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
         AppSnackbar.show(context,
             message: 'Please enter your street address',
             type: SnackbarType.error);
-        return null;
+        return;
       }
     }
 

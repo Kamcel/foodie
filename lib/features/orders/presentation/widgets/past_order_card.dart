@@ -23,7 +23,7 @@ class PastOrderCard extends StatelessWidget {
         order.isDelivered ? const Color(0xFF2E7D32) : const Color(0xFFC62828);
 
     final Color statusBgColor =
-        order.isDelivered ? const Color(0xFFE8F5E9) : const Color(0xFFFFFEEF0);
+        order.isDelivered ? const Color(0xFFE8F5E9) : const Color(0xFFFFEBEE);
 
     return Container(
       width: double.infinity,
@@ -33,7 +33,7 @@ class PastOrderCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppDimensions.radiusLG),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.03),
+            color: Colors.black.withValues(alpha: 0.03),
             blurRadius: 8,
             offset: const Offset(0, 4),
           )

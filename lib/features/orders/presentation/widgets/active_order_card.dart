@@ -93,7 +93,7 @@ class ActiveOrderCard extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(AppDimensions.spaceSM),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.15),
+                color: Colors.white.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(AppDimensions.radiusMD),
               ),
               child: Row(
