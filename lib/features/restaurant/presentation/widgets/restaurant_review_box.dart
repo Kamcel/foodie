@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foodie/core/theme/app_colors.dart';
 import 'package:foodie/core/theme/app_dimensions.dart';
 import 'package:foodie/features/restaurant/data/models/review.dart';
 
@@ -64,7 +65,9 @@ class RestaurantReviewBox extends StatelessWidget {
                       i < reviews.rating.round()
                           ? Icons.star
                           : Icons.star_border,
-                      color: filled ? Colors.amber : colors.onSurfaceVariant,
+                      color: filled
+                          ? AppColors.warningDark
+                          : colors.onSurfaceVariant,
                       size: 16,
                     );
                   }),

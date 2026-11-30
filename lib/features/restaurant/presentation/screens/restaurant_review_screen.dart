@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:foodie/core/widgets/custom_app_bar.dart';
 import 'package:foodie/features/restaurant/data/models/restaurant.dart';
 import 'package:foodie/features/restaurant/data/models/review.dart';
-import 'package:foodie/features/restaurant/presentation/widgets/app_chip.dart';
+import 'package:foodie/shared/widgets/foodie_chip.dart';
 import 'package:foodie/features/restaurant/presentation/widgets/restaurant_review_box.dart';
 import 'package:foodie/features/restaurant/presentation/widgets/restaurant_review_progress.dart';
 
@@ -83,7 +83,7 @@ class _RestaurantReviewScreenState extends State<RestaurantReviewScreen> {
                   final isSelected = _selectedFilter == filter;
                   return Padding(
                     padding: const EdgeInsets.only(right: 8),
-                    child: AppChip(
+                    child: FoodieChip(
                       label: filter,
                       isSelected: isSelected,
                       onSelected: (_) {

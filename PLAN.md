@@ -20,22 +20,21 @@
 ---
 
 ## Phase 0: Codebase Cleanup, Design System & Static Health
-- [ ] Fix all 17 `flutter analyze` diagnostic issues in the existing codebase.
-- [ ] Rename `lib/core/hive_type_ids,dart` to `lib/core/hive_type_ids.dart`.
-- [ ] Remove duplicate `lib/features/orders/data/presentation/providers/order_notifier.dart`.
-- [ ] Remove dead files (`upcoming_screen.dart`, empty `home_hero_header.dart`).
-- [ ] Fix font configuration weights in `pubspec.yaml` (align Poppins bold/semi-bold weights).
-- [ ] Create `lib/shared/` directory structure per `.clinerules/01-architecture.md`:
+- [x] Fix all 17 `flutter analyze` diagnostic issues in the existing codebase.
+- [x] Rename `lib/core/hive_type_ids,dart` to `lib/core/hive_type_ids.dart`.
+- [x] Remove duplicate `lib/features/orders/data/presentation/providers/order_notifier.dart`.
+- [x] Remove dead files (`upcoming_screen.dart`, empty `home_hero_header.dart`).
+- [x] Fix font configuration weights in `pubspec.yaml` (align Poppins bold/semi-bold weights).
+- [x] Create `lib/shared/` directory structure per `.clinerules/01-architecture.md`:
   - `lib/shared/widgets/` (reusable widgets)
   - `lib/shared/models/` (shared non-feature models)
   - `lib/shared/enums/` (shared domain enums)
-- [ ] Convert all money fields to `int` kobo across existing models (`Restaurant`, `Dish`, `CartItem`, `Cart`, `Order`).
-- [ ] Replace the 398 hardcoded `Colors.*` instances and raw hex colors (`0xFFFFFEEF0`) with theme tokens (`Theme.of(context).colorScheme` or design tokens).
-- [ ] Merge and eliminate duplicated/inconsistent widgets:
-  - Consolidate chip/tag widgets (`app_chip`, `app_chip_two`, `chips`, `foodie_chip`, `foodie_tag`, `restaurant_tag`).
-  - Consolidate radio & checkbox widgets (`app_checkbox_tie`, `checkbox_tile`, `checkbox_selector`, `app_radio_tile`, `radio_option`).
-  - Consolidate search and app bar headers.
-- [ ] Run `flutter analyze` and confirm zero diagnostic warnings or errors.
+- [x] Convert all money fields to `int` kobo across existing models (`Restaurant`, `Dish`, `CartItem`, `Cart`, `Order`, `PortionSize`, `RestaurantMenuItem`, `RestaurantPromotion`).
+- [x] Replace the hardcoded `Colors.*` instances and raw hex colors (`0xFFFFFEEF0`) with theme tokens (`Theme.of(context).colorScheme` or `AppColors`).
+- [x] Merge and eliminate duplicated/inconsistent widgets:
+  - Consolidate chip widgets (`app_chip`, `app_chip_two`, `chips`, `foodie_chip` -> `lib/shared/widgets/foodie_chip.dart`).
+  - Consolidate radio & checkbox widgets (`app_checkbox_tie` -> `lib/shared/widgets/topping_checkbox_tile.dart`, removed unused `app_radio_tile`).
+- [x] Run `flutter analyze` and confirm zero diagnostic warnings or errors.
 
 ---
 

@@ -130,7 +130,7 @@ class _DishTab extends ConsumerWidget {
             imageUrl: dish.imageUrl,
             dishName: dish.name,
             description: dish.description,
-            price: dish.basePrice,
+            priceKobo: dish.basePriceKobo,
             onAdd: () {
               context.pushNamed('dishDetailScreen', extra: dish);
             });

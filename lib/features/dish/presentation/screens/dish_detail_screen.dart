@@ -60,7 +60,7 @@ class _DishDetailScreenState extends ConsumerState<DishDetailScreen> {
                   dishName: s.dish.name,
                   description: s.dish.description,
                   imageUrl: s.dish.imageUrl,
-                  basePrice: notifier.totalPrice / s.quantity));
+                  basePriceKobo: notifier.totalPrice ~/ s.quantity));
 
               context.pushNamed(Routes.cartName);
             },

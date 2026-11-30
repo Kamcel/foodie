@@ -77,7 +77,7 @@ types:
         index: 2
   CartItem:
     typeId: 4
-    nextIndex: 10
+    nextIndex: 11
     fields:
       id:
         index: 0
@@ -91,14 +91,14 @@ types:
         index: 4
       selectedToppings:
         index: 5
-      basePrice:
-        index: 6
       quantity:
         index: 7
       note:
         index: 8
       description:
         index: 9
+      basePriceKobo:
+        index: 10
   OrderStatus:
     typeId: 6
     nextIndex: 3
@@ -167,16 +167,16 @@ types:
         index: 2
   Cart:
     typeId: 15
-    nextIndex: 4
+    nextIndex: 6
     fields:
       items:
         index: 0
       promoCode:
         index: 1
-      deliveryFee:
-        index: 2
-      taxFee:
-        index: 3
+      deliveryFeeKobo:
+        index: 4
+      taxFeeKobo:
+        index: 5
   OrderItem:
     typeId: 16
     nextIndex: 11
@@ -195,7 +195,7 @@ types:
         index: 10
   Order:
     typeId: 17
-    nextIndex: 27
+    nextIndex: 28
     fields:
       id:
         index: 16
@@ -209,8 +209,6 @@ types:
         index: 20
       createdAt:
         index: 21
-      totalAmount:
-        index: 22
       deliveryAddress:
         index: 23
       rating:
@@ -219,6 +217,8 @@ types:
         index: 25
       estimatedDeliveryTime:
         index: 26
+      totalKobo:
+        index: 27
   Tracking:
     typeId: 18
     nextIndex: 11

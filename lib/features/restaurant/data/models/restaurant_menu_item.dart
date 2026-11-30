@@ -16,8 +16,8 @@ abstract class RestaurantMenuItem with _$RestaurantMenuItem {
     required String id,
     required String name,
     required String description,
-    required double basePrice,
-    double? originalPrice,
+    required int basePriceKobo,
+    int? originalPriceKobo,
     @Default([]) List<String> images,
     @Default(MenuItemStatus.available) MenuItemStatus status,
     @Default([]) List<RestaurantDietaryPreference> dietaryTags,
@@ -39,6 +39,7 @@ abstract class RestaurantMenuItem with _$RestaurantMenuItem {
 
   bool get hasCustomizations => customizations.isNotEmpty;
   bool get isOrderable => status.isOrderable;
-  double get displayPrice => originalPrice ?? basePrice;
-  bool get hasDiscount => originalPrice != null && originalPrice! > basePrice;
+  int get displayPriceKobo => originalPriceKobo ?? basePriceKobo;
+  bool get hasDiscount =>
+      originalPriceKobo != null && originalPriceKobo! > basePriceKobo;
 }

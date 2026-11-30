@@ -17,7 +17,7 @@ _CartItem _$CartItemFromJson(Map<String, dynamic> json) => _CartItem(
               ?.map((e) => e as String)
               .toList() ??
           const [],
-      basePrice: (json['basePrice'] as num).toDouble(),
+      basePriceKobo: (json['basePriceKobo'] as num).toInt(),
       quantity: (json['quantity'] as num?)?.toInt() ?? 1,
       note: json['note'] as String?,
     );
@@ -30,7 +30,7 @@ Map<String, dynamic> _$CartItemToJson(_CartItem instance) => <String, dynamic>{
       'imageUrl': instance.imageUrl,
       'selectedSize': instance.selectedSize,
       'selectedToppings': instance.selectedToppings,
-      'basePrice': instance.basePrice,
+      'basePriceKobo': instance.basePriceKobo,
       'quantity': instance.quantity,
       'note': instance.note,
     };

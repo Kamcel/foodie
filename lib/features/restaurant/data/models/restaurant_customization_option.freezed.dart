@@ -17,7 +17,7 @@ mixin _$RestaurantCustomizationOption {
 // F -- Fields
   String get id;
   String get name;
-  double get additionalPrice;
+  int get additionalPriceKobo;
   bool get isDefault;
   bool get isAvailable;
   String? get imageUrl;
@@ -41,8 +41,8 @@ mixin _$RestaurantCustomizationOption {
             other is RestaurantCustomizationOption &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.additionalPrice, additionalPrice) ||
-                other.additionalPrice == additionalPrice) &&
+            (identical(other.additionalPriceKobo, additionalPriceKobo) ||
+                other.additionalPriceKobo == additionalPriceKobo) &&
             (identical(other.isDefault, isDefault) ||
                 other.isDefault == isDefault) &&
             (identical(other.isAvailable, isAvailable) ||
@@ -53,12 +53,12 @@ mixin _$RestaurantCustomizationOption {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, name, additionalPrice, isDefault, isAvailable, imageUrl);
+  int get hashCode => Object.hash(runtimeType, id, name, additionalPriceKobo,
+      isDefault, isAvailable, imageUrl);
 
   @override
   String toString() {
-    return 'RestaurantCustomizationOption(id: $id, name: $name, additionalPrice: $additionalPrice, isDefault: $isDefault, isAvailable: $isAvailable, imageUrl: $imageUrl)';
+    return 'RestaurantCustomizationOption(id: $id, name: $name, additionalPriceKobo: $additionalPriceKobo, isDefault: $isDefault, isAvailable: $isAvailable, imageUrl: $imageUrl)';
   }
 }
 
@@ -72,7 +72,7 @@ abstract mixin class $RestaurantCustomizationOptionCopyWith<$Res> {
   $Res call(
       {String id,
       String name,
-      double additionalPrice,
+      int additionalPriceKobo,
       bool isDefault,
       bool isAvailable,
       String? imageUrl});
@@ -93,7 +93,7 @@ class _$RestaurantCustomizationOptionCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? additionalPrice = null,
+    Object? additionalPriceKobo = null,
     Object? isDefault = null,
     Object? isAvailable = null,
     Object? imageUrl = freezed,
@@ -107,10 +107,10 @@ class _$RestaurantCustomizationOptionCopyWithImpl<$Res>
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      additionalPrice: null == additionalPrice
-          ? _self.additionalPrice
-          : additionalPrice // ignore: cast_nullable_to_non_nullable
-              as double,
+      additionalPriceKobo: null == additionalPriceKobo
+          ? _self.additionalPriceKobo
+          : additionalPriceKobo // ignore: cast_nullable_to_non_nullable
+              as int,
       isDefault: null == isDefault
           ? _self.isDefault
           : isDefault // ignore: cast_nullable_to_non_nullable
@@ -221,7 +221,7 @@ extension RestaurantCustomizationOptionPatterns
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(String id, String name, double additionalPrice,
+    TResult Function(String id, String name, int additionalPriceKobo,
             bool isDefault, bool isAvailable, String? imageUrl)?
         $default, {
     required TResult orElse(),
@@ -229,7 +229,7 @@ extension RestaurantCustomizationOptionPatterns
     final _that = this;
     switch (_that) {
       case _RestaurantCustomizationOption() when $default != null:
-        return $default(_that.id, _that.name, _that.additionalPrice,
+        return $default(_that.id, _that.name, _that.additionalPriceKobo,
             _that.isDefault, _that.isAvailable, _that.imageUrl);
       case _:
         return orElse();
@@ -251,14 +251,14 @@ extension RestaurantCustomizationOptionPatterns
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(String id, String name, double additionalPrice,
+    TResult Function(String id, String name, int additionalPriceKobo,
             bool isDefault, bool isAvailable, String? imageUrl)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _RestaurantCustomizationOption():
-        return $default(_that.id, _that.name, _that.additionalPrice,
+        return $default(_that.id, _that.name, _that.additionalPriceKobo,
             _that.isDefault, _that.isAvailable, _that.imageUrl);
       case _:
         throw StateError('Unexpected subclass');
@@ -279,14 +279,14 @@ extension RestaurantCustomizationOptionPatterns
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(String id, String name, double additionalPrice,
+    TResult? Function(String id, String name, int additionalPriceKobo,
             bool isDefault, bool isAvailable, String? imageUrl)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _RestaurantCustomizationOption() when $default != null:
-        return $default(_that.id, _that.name, _that.additionalPrice,
+        return $default(_that.id, _that.name, _that.additionalPriceKobo,
             _that.isDefault, _that.isAvailable, _that.imageUrl);
       case _:
         return null;
@@ -300,7 +300,7 @@ class _RestaurantCustomizationOption extends RestaurantCustomizationOption {
   const _RestaurantCustomizationOption(
       {required this.id,
       required this.name,
-      this.additionalPrice = 0.0,
+      this.additionalPriceKobo = 0,
       this.isDefault = false,
       this.isAvailable = true,
       this.imageUrl})
@@ -315,7 +315,7 @@ class _RestaurantCustomizationOption extends RestaurantCustomizationOption {
   final String name;
   @override
   @JsonKey()
-  final double additionalPrice;
+  final int additionalPriceKobo;
   @override
   @JsonKey()
   final bool isDefault;
@@ -348,8 +348,8 @@ class _RestaurantCustomizationOption extends RestaurantCustomizationOption {
             other is _RestaurantCustomizationOption &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.additionalPrice, additionalPrice) ||
-                other.additionalPrice == additionalPrice) &&
+            (identical(other.additionalPriceKobo, additionalPriceKobo) ||
+                other.additionalPriceKobo == additionalPriceKobo) &&
             (identical(other.isDefault, isDefault) ||
                 other.isDefault == isDefault) &&
             (identical(other.isAvailable, isAvailable) ||
@@ -360,12 +360,12 @@ class _RestaurantCustomizationOption extends RestaurantCustomizationOption {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, name, additionalPrice, isDefault, isAvailable, imageUrl);
+  int get hashCode => Object.hash(runtimeType, id, name, additionalPriceKobo,
+      isDefault, isAvailable, imageUrl);
 
   @override
   String toString() {
-    return 'RestaurantCustomizationOption(id: $id, name: $name, additionalPrice: $additionalPrice, isDefault: $isDefault, isAvailable: $isAvailable, imageUrl: $imageUrl)';
+    return 'RestaurantCustomizationOption(id: $id, name: $name, additionalPriceKobo: $additionalPriceKobo, isDefault: $isDefault, isAvailable: $isAvailable, imageUrl: $imageUrl)';
   }
 }
 
@@ -381,7 +381,7 @@ abstract mixin class _$RestaurantCustomizationOptionCopyWith<$Res>
   $Res call(
       {String id,
       String name,
-      double additionalPrice,
+      int additionalPriceKobo,
       bool isDefault,
       bool isAvailable,
       String? imageUrl});
@@ -402,7 +402,7 @@ class __$RestaurantCustomizationOptionCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? additionalPrice = null,
+    Object? additionalPriceKobo = null,
     Object? isDefault = null,
     Object? isAvailable = null,
     Object? imageUrl = freezed,
@@ -416,10 +416,10 @@ class __$RestaurantCustomizationOptionCopyWithImpl<$Res>
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      additionalPrice: null == additionalPrice
-          ? _self.additionalPrice
-          : additionalPrice // ignore: cast_nullable_to_non_nullable
-              as double,
+      additionalPriceKobo: null == additionalPriceKobo
+          ? _self.additionalPriceKobo
+          : additionalPriceKobo // ignore: cast_nullable_to_non_nullable
+              as int,
       isDefault: null == isDefault
           ? _self.isDefault
           : isDefault // ignore: cast_nullable_to_non_nullable

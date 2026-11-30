@@ -41,7 +41,7 @@ final class DishNotifierProvider
   }
 }
 
-String _$dishNotifierHash() => r'1db337b719b0bbe46df43843af44f7eff25b5d8a';
+String _$dishNotifierHash() => r'cdfe27e3cd39cbeee926de2ff3613b4b49b6d6fd';
 
 abstract class _$DishNotifier extends $Notifier<DishListState> {
   DishListState build();

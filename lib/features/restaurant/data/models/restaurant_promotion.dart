@@ -17,7 +17,7 @@ abstract class RestaurantPromotion with _$RestaurantPromotion {
     required String description,
     required PromotionType type,
     double? discountValue,
-    double? minimumOrderAmount,
+    int? minimumOrderKobo,
     String? promoCode,
     required DateTime validFrom,
     required DateTime validUntil,
@@ -37,5 +37,5 @@ abstract class RestaurantPromotion with _$RestaurantPromotion {
       DateTime.now().isAfter(validFrom) && DateTime.now().isBefore(validUntil);
 
   bool get requiresMinimum =>
-      minimumOrderAmount != null && minimumOrderAmount! > 0;
+      minimumOrderKobo != null && minimumOrderKobo! > 0;
 }

@@ -135,9 +135,11 @@ class Step1IdentityState extends ConsumerState<Step1Identity> {
             ),
             if (_imagePath != null)
               ListTile(
-                leading: const Icon(Icons.delete, color: Colors.red),
-                title: const Text('Remove Photo',
-                    style: TextStyle(color: Colors.red)),
+                leading: Icon(Icons.delete,
+                    color: Theme.of(context).colorScheme.error),
+                title: Text('Remove Photo',
+                    style:
+                        TextStyle(color: Theme.of(context).colorScheme.error)),
                 onTap: () {
                   Navigator.pop(context);
                   _removePhoto();

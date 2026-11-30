@@ -190,7 +190,7 @@ class RestaurantScreenNotifier extends _$RestaurantScreenNotifier {
       result = result.where((r) => r.deliveryTimeMin <= 30).toList();
     }
     if (selectedRefinement.contains(RefinementType.freeDelivery)) {
-      result = result.where((r) => r.deliveryFee == 0).toList();
+      result = result.where((r) => r.deliveryFeeKobo == 0).toList();
     }
     if (selectedRefinement.contains(RefinementType.offers)) {
       result = result.where((r) => r.activePromotions.isNotEmpty).toList();

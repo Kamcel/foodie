@@ -41,7 +41,7 @@ final class MenuDishNotifierProvider
   }
 }
 
-String _$menuDishNotifierHash() => r'4064a794300066cf4a1afa6b7babf40c6f1555e0';
+String _$menuDishNotifierHash() => r'156850ece36879f1c0cd38b773d71d27d98bf31d';
 
 abstract class _$MenuDishNotifier extends $Notifier<List<Dish>> {
   List<Dish> build();

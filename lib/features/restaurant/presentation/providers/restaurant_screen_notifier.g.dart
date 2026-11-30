@@ -42,7 +42,7 @@ final class RestaurantScreenNotifierProvider
 }
 
 String _$restaurantScreenNotifierHash() =>
-    r'1937010a02eaa922d0bf9729c2d78db23455f865';
+    r'f07a6629a25144b6908902a8fe5be581ff299c61';
 
 abstract class _$RestaurantScreenNotifier
     extends $Notifier<RestaurantScreenState> {

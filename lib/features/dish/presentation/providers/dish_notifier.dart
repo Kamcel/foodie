@@ -16,17 +16,17 @@ part 'dish_notifier.g.dart';
 class DishNotifier extends _$DishNotifier {
 //All Logic goes her
 //total Price
-  double get totalPrice {
-    if (state is! Success) return 0.0;
+  int get totalPrice {
+    if (state is! Success) return 0;
     final currentState = state as Success;
 
-    double currentItemPrice = currentState.dish.basePrice;
+    int currentItemPrice = currentState.dish.basePriceKobo;
     if (currentState.selectedSize != null) {
-      currentItemPrice += currentState.selectedSize!.extraCharge;
+      currentItemPrice += currentState.selectedSize!.extraChargeKobo;
     }
     // for topping
     for (final topping in currentState.selectedToppings) {
-      currentItemPrice += topping.additionalPrice;
+      currentItemPrice += topping.additionalPriceKobo;
     }
 
     return currentItemPrice * currentState.quantity;
@@ -91,13 +91,13 @@ class DishNotifier extends _$DishNotifier {
     final currentState = state as Success;
     if (!isOrderable) return;
 
-    // Calculate the unit price including selected customizations
-    double unitPrice = currentState.dish.basePrice;
+    // Calculate the unit price in kobo including selected customizations
+    int unitPrice = currentState.dish.basePriceKobo;
     if (currentState.selectedSize != null) {
-      unitPrice += currentState.selectedSize!.extraCharge;
+      unitPrice += currentState.selectedSize!.extraChargeKobo;
     }
     for (final topping in currentState.selectedToppings) {
-      unitPrice += topping.additionalPrice;
+      unitPrice += topping.additionalPriceKobo;
     }
 
     final cartItem = CartItem(
@@ -109,7 +109,7 @@ class DishNotifier extends _$DishNotifier {
       selectedSize: currentState.selectedSize?.name,
       selectedToppings:
           currentState.selectedToppings.map((t) => t.name).toList(),
-      basePrice: unitPrice,
+      basePriceKobo: unitPrice,
       quantity: currentState.quantity,
       note: currentState.note,
     );

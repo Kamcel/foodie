@@ -49,10 +49,10 @@ abstract class Restaurant with _$Restaurant {
     DateTime? nextClosingTime,
 
     // ========== DELIVERY ==========
-    @Default(0.0) double deliveryFee,
+    @Default(0) int deliveryFeeKobo,
     @Default(0.0) double deliveryTimeMin,
     @Default(0.0) double deliveryTimeMax,
-    double? minimumOrderAmount,
+    int? minimumOrderKobo,
     //required String estimatedDeliveryTime,
     @Default(true) bool offersDelivery,
     @Default(true) bool offersPickup,

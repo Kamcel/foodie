@@ -20,7 +20,7 @@ mixin _$Order {
   List<CartItem> get items;
   OrderStatus get status;
   DateTime get createdAt;
-  double get totalAmount;
+  int get totalKobo;
   String? get deliveryAddress;
   int? get rating;
   String? get riderName;
@@ -50,8 +50,8 @@ mixin _$Order {
             (identical(other.status, status) || other.status == status) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
-            (identical(other.totalAmount, totalAmount) ||
-                other.totalAmount == totalAmount) &&
+            (identical(other.totalKobo, totalKobo) ||
+                other.totalKobo == totalKobo) &&
             (identical(other.deliveryAddress, deliveryAddress) ||
                 other.deliveryAddress == deliveryAddress) &&
             (identical(other.rating, rating) || other.rating == rating) &&
@@ -71,7 +71,7 @@ mixin _$Order {
       const DeepCollectionEquality().hash(items),
       status,
       createdAt,
-      totalAmount,
+      totalKobo,
       deliveryAddress,
       rating,
       riderName,
@@ -79,7 +79,7 @@ mixin _$Order {
 
   @override
   String toString() {
-    return 'Order(id: $id, restaurantName: $restaurantName, restaurantImageUrl: $restaurantImageUrl, items: $items, status: $status, createdAt: $createdAt, totalAmount: $totalAmount, deliveryAddress: $deliveryAddress, rating: $rating, riderName: $riderName, estimatedDeliveryTime: $estimatedDeliveryTime)';
+    return 'Order(id: $id, restaurantName: $restaurantName, restaurantImageUrl: $restaurantImageUrl, items: $items, status: $status, createdAt: $createdAt, totalKobo: $totalKobo, deliveryAddress: $deliveryAddress, rating: $rating, riderName: $riderName, estimatedDeliveryTime: $estimatedDeliveryTime)';
   }
 }
 
@@ -95,7 +95,7 @@ abstract mixin class $OrderCopyWith<$Res> {
       List<CartItem> items,
       OrderStatus status,
       DateTime createdAt,
-      double totalAmount,
+      int totalKobo,
       String? deliveryAddress,
       int? rating,
       String? riderName,
@@ -120,7 +120,7 @@ class _$OrderCopyWithImpl<$Res> implements $OrderCopyWith<$Res> {
     Object? items = null,
     Object? status = null,
     Object? createdAt = null,
-    Object? totalAmount = null,
+    Object? totalKobo = null,
     Object? deliveryAddress = freezed,
     Object? rating = freezed,
     Object? riderName = freezed,
@@ -151,10 +151,10 @@ class _$OrderCopyWithImpl<$Res> implements $OrderCopyWith<$Res> {
           ? _self.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
               as DateTime,
-      totalAmount: null == totalAmount
-          ? _self.totalAmount
-          : totalAmount // ignore: cast_nullable_to_non_nullable
-              as double,
+      totalKobo: null == totalKobo
+          ? _self.totalKobo
+          : totalKobo // ignore: cast_nullable_to_non_nullable
+              as int,
       deliveryAddress: freezed == deliveryAddress
           ? _self.deliveryAddress
           : deliveryAddress // ignore: cast_nullable_to_non_nullable
@@ -275,7 +275,7 @@ extension OrderPatterns on Order {
             List<CartItem> items,
             OrderStatus status,
             DateTime createdAt,
-            double totalAmount,
+            int totalKobo,
             String? deliveryAddress,
             int? rating,
             String? riderName,
@@ -293,7 +293,7 @@ extension OrderPatterns on Order {
             _that.items,
             _that.status,
             _that.createdAt,
-            _that.totalAmount,
+            _that.totalKobo,
             _that.deliveryAddress,
             _that.rating,
             _that.riderName,
@@ -325,7 +325,7 @@ extension OrderPatterns on Order {
             List<CartItem> items,
             OrderStatus status,
             DateTime createdAt,
-            double totalAmount,
+            int totalKobo,
             String? deliveryAddress,
             int? rating,
             String? riderName,
@@ -342,7 +342,7 @@ extension OrderPatterns on Order {
             _that.items,
             _that.status,
             _that.createdAt,
-            _that.totalAmount,
+            _that.totalKobo,
             _that.deliveryAddress,
             _that.rating,
             _that.riderName,
@@ -373,7 +373,7 @@ extension OrderPatterns on Order {
             List<CartItem> items,
             OrderStatus status,
             DateTime createdAt,
-            double totalAmount,
+            int totalKobo,
             String? deliveryAddress,
             int? rating,
             String? riderName,
@@ -390,7 +390,7 @@ extension OrderPatterns on Order {
             _that.items,
             _that.status,
             _that.createdAt,
-            _that.totalAmount,
+            _that.totalKobo,
             _that.deliveryAddress,
             _that.rating,
             _that.riderName,
@@ -411,7 +411,7 @@ class _Order extends Order {
       required final List<CartItem> items,
       required this.status,
       required this.createdAt,
-      required this.totalAmount,
+      required this.totalKobo,
       this.deliveryAddress,
       this.rating,
       this.riderName,
@@ -439,7 +439,7 @@ class _Order extends Order {
   @override
   final DateTime createdAt;
   @override
-  final double totalAmount;
+  final int totalKobo;
   @override
   final String? deliveryAddress;
   @override
@@ -478,8 +478,8 @@ class _Order extends Order {
             (identical(other.status, status) || other.status == status) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
-            (identical(other.totalAmount, totalAmount) ||
-                other.totalAmount == totalAmount) &&
+            (identical(other.totalKobo, totalKobo) ||
+                other.totalKobo == totalKobo) &&
             (identical(other.deliveryAddress, deliveryAddress) ||
                 other.deliveryAddress == deliveryAddress) &&
             (identical(other.rating, rating) || other.rating == rating) &&
@@ -499,7 +499,7 @@ class _Order extends Order {
       const DeepCollectionEquality().hash(_items),
       status,
       createdAt,
-      totalAmount,
+      totalKobo,
       deliveryAddress,
       rating,
       riderName,
@@ -507,7 +507,7 @@ class _Order extends Order {
 
   @override
   String toString() {
-    return 'Order(id: $id, restaurantName: $restaurantName, restaurantImageUrl: $restaurantImageUrl, items: $items, status: $status, createdAt: $createdAt, totalAmount: $totalAmount, deliveryAddress: $deliveryAddress, rating: $rating, riderName: $riderName, estimatedDeliveryTime: $estimatedDeliveryTime)';
+    return 'Order(id: $id, restaurantName: $restaurantName, restaurantImageUrl: $restaurantImageUrl, items: $items, status: $status, createdAt: $createdAt, totalKobo: $totalKobo, deliveryAddress: $deliveryAddress, rating: $rating, riderName: $riderName, estimatedDeliveryTime: $estimatedDeliveryTime)';
   }
 }
 
@@ -524,7 +524,7 @@ abstract mixin class _$OrderCopyWith<$Res> implements $OrderCopyWith<$Res> {
       List<CartItem> items,
       OrderStatus status,
       DateTime createdAt,
-      double totalAmount,
+      int totalKobo,
       String? deliveryAddress,
       int? rating,
       String? riderName,
@@ -549,7 +549,7 @@ class __$OrderCopyWithImpl<$Res> implements _$OrderCopyWith<$Res> {
     Object? items = null,
     Object? status = null,
     Object? createdAt = null,
-    Object? totalAmount = null,
+    Object? totalKobo = null,
     Object? deliveryAddress = freezed,
     Object? rating = freezed,
     Object? riderName = freezed,
@@ -580,10 +580,10 @@ class __$OrderCopyWithImpl<$Res> implements _$OrderCopyWith<$Res> {
           ? _self.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
               as DateTime,
-      totalAmount: null == totalAmount
-          ? _self.totalAmount
-          : totalAmount // ignore: cast_nullable_to_non_nullable
-              as double,
+      totalKobo: null == totalKobo
+          ? _self.totalKobo
+          : totalKobo // ignore: cast_nullable_to_non_nullable
+              as int,
       deliveryAddress: freezed == deliveryAddress
           ? _self.deliveryAddress
           : deliveryAddress // ignore: cast_nullable_to_non_nullable

@@ -41,7 +41,7 @@ final class OrderNotifierProvider
   }
 }
 
-String _$orderNotifierHash() => r'61ceb99fc597a06c20c987134dce3e9c7a8b9a93';
+String _$orderNotifierHash() => r'c433ca24921aafc72e838310ab71d1dc2cbb80f5';
 
 abstract class _$OrderNotifier extends $Notifier<OrderState> {
   OrderState build();

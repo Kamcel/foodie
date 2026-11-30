@@ -21,7 +21,7 @@ mixin _$CartItem {
   String get imageUrl;
   String? get selectedSize;
   List<String> get selectedToppings;
-  double get basePrice;
+  int get basePriceKobo;
   int get quantity;
   String? get note;
 
@@ -52,8 +52,8 @@ mixin _$CartItem {
                 other.selectedSize == selectedSize) &&
             const DeepCollectionEquality()
                 .equals(other.selectedToppings, selectedToppings) &&
-            (identical(other.basePrice, basePrice) ||
-                other.basePrice == basePrice) &&
+            (identical(other.basePriceKobo, basePriceKobo) ||
+                other.basePriceKobo == basePriceKobo) &&
             (identical(other.quantity, quantity) ||
                 other.quantity == quantity) &&
             (identical(other.note, note) || other.note == note));
@@ -70,13 +70,13 @@ mixin _$CartItem {
       imageUrl,
       selectedSize,
       const DeepCollectionEquality().hash(selectedToppings),
-      basePrice,
+      basePriceKobo,
       quantity,
       note);
 
   @override
   String toString() {
-    return 'CartItem(id: $id, dishId: $dishId, dishName: $dishName, description: $description, imageUrl: $imageUrl, selectedSize: $selectedSize, selectedToppings: $selectedToppings, basePrice: $basePrice, quantity: $quantity, note: $note)';
+    return 'CartItem(id: $id, dishId: $dishId, dishName: $dishName, description: $description, imageUrl: $imageUrl, selectedSize: $selectedSize, selectedToppings: $selectedToppings, basePriceKobo: $basePriceKobo, quantity: $quantity, note: $note)';
   }
 }
 
@@ -93,7 +93,7 @@ abstract mixin class $CartItemCopyWith<$Res> {
       String imageUrl,
       String? selectedSize,
       List<String> selectedToppings,
-      double basePrice,
+      int basePriceKobo,
       int quantity,
       String? note});
 }
@@ -117,7 +117,7 @@ class _$CartItemCopyWithImpl<$Res> implements $CartItemCopyWith<$Res> {
     Object? imageUrl = null,
     Object? selectedSize = freezed,
     Object? selectedToppings = null,
-    Object? basePrice = null,
+    Object? basePriceKobo = null,
     Object? quantity = null,
     Object? note = freezed,
   }) {
@@ -150,10 +150,10 @@ class _$CartItemCopyWithImpl<$Res> implements $CartItemCopyWith<$Res> {
           ? _self.selectedToppings
           : selectedToppings // ignore: cast_nullable_to_non_nullable
               as List<String>,
-      basePrice: null == basePrice
-          ? _self.basePrice
-          : basePrice // ignore: cast_nullable_to_non_nullable
-              as double,
+      basePriceKobo: null == basePriceKobo
+          ? _self.basePriceKobo
+          : basePriceKobo // ignore: cast_nullable_to_non_nullable
+              as int,
       quantity: null == quantity
           ? _self.quantity
           : quantity // ignore: cast_nullable_to_non_nullable
@@ -267,7 +267,7 @@ extension CartItemPatterns on CartItem {
             String imageUrl,
             String? selectedSize,
             List<String> selectedToppings,
-            double basePrice,
+            int basePriceKobo,
             int quantity,
             String? note)?
         $default, {
@@ -284,7 +284,7 @@ extension CartItemPatterns on CartItem {
             _that.imageUrl,
             _that.selectedSize,
             _that.selectedToppings,
-            _that.basePrice,
+            _that.basePriceKobo,
             _that.quantity,
             _that.note);
       case _:
@@ -315,7 +315,7 @@ extension CartItemPatterns on CartItem {
             String imageUrl,
             String? selectedSize,
             List<String> selectedToppings,
-            double basePrice,
+            int basePriceKobo,
             int quantity,
             String? note)
         $default,
@@ -331,7 +331,7 @@ extension CartItemPatterns on CartItem {
             _that.imageUrl,
             _that.selectedSize,
             _that.selectedToppings,
-            _that.basePrice,
+            _that.basePriceKobo,
             _that.quantity,
             _that.note);
       case _:
@@ -361,7 +361,7 @@ extension CartItemPatterns on CartItem {
             String imageUrl,
             String? selectedSize,
             List<String> selectedToppings,
-            double basePrice,
+            int basePriceKobo,
             int quantity,
             String? note)?
         $default,
@@ -377,7 +377,7 @@ extension CartItemPatterns on CartItem {
             _that.imageUrl,
             _that.selectedSize,
             _that.selectedToppings,
-            _that.basePrice,
+            _that.basePriceKobo,
             _that.quantity,
             _that.note);
       case _:
@@ -397,7 +397,7 @@ class _CartItem implements CartItem {
       required this.imageUrl,
       this.selectedSize,
       final List<String> selectedToppings = const [],
-      required this.basePrice,
+      required this.basePriceKobo,
       this.quantity = 1,
       this.note})
       : _selectedToppings = selectedToppings;
@@ -427,7 +427,7 @@ class _CartItem implements CartItem {
   }
 
   @override
-  final double basePrice;
+  final int basePriceKobo;
   @override
   @JsonKey()
   final int quantity;
@@ -466,8 +466,8 @@ class _CartItem implements CartItem {
                 other.selectedSize == selectedSize) &&
             const DeepCollectionEquality()
                 .equals(other._selectedToppings, _selectedToppings) &&
-            (identical(other.basePrice, basePrice) ||
-                other.basePrice == basePrice) &&
+            (identical(other.basePriceKobo, basePriceKobo) ||
+                other.basePriceKobo == basePriceKobo) &&
             (identical(other.quantity, quantity) ||
                 other.quantity == quantity) &&
             (identical(other.note, note) || other.note == note));
@@ -484,13 +484,13 @@ class _CartItem implements CartItem {
       imageUrl,
       selectedSize,
       const DeepCollectionEquality().hash(_selectedToppings),
-      basePrice,
+      basePriceKobo,
       quantity,
       note);
 
   @override
   String toString() {
-    return 'CartItem(id: $id, dishId: $dishId, dishName: $dishName, description: $description, imageUrl: $imageUrl, selectedSize: $selectedSize, selectedToppings: $selectedToppings, basePrice: $basePrice, quantity: $quantity, note: $note)';
+    return 'CartItem(id: $id, dishId: $dishId, dishName: $dishName, description: $description, imageUrl: $imageUrl, selectedSize: $selectedSize, selectedToppings: $selectedToppings, basePriceKobo: $basePriceKobo, quantity: $quantity, note: $note)';
   }
 }
 
@@ -509,7 +509,7 @@ abstract mixin class _$CartItemCopyWith<$Res>
       String imageUrl,
       String? selectedSize,
       List<String> selectedToppings,
-      double basePrice,
+      int basePriceKobo,
       int quantity,
       String? note});
 }
@@ -533,7 +533,7 @@ class __$CartItemCopyWithImpl<$Res> implements _$CartItemCopyWith<$Res> {
     Object? imageUrl = null,
     Object? selectedSize = freezed,
     Object? selectedToppings = null,
-    Object? basePrice = null,
+    Object? basePriceKobo = null,
     Object? quantity = null,
     Object? note = freezed,
   }) {
@@ -566,10 +566,10 @@ class __$CartItemCopyWithImpl<$Res> implements _$CartItemCopyWith<$Res> {
           ? _self._selectedToppings
           : selectedToppings // ignore: cast_nullable_to_non_nullable
               as List<String>,
-      basePrice: null == basePrice
-          ? _self.basePrice
-          : basePrice // ignore: cast_nullable_to_non_nullable
-              as double,
+      basePriceKobo: null == basePriceKobo
+          ? _self.basePriceKobo
+          : basePriceKobo // ignore: cast_nullable_to_non_nullable
+              as int,
       quantity: null == quantity
           ? _self.quantity
           : quantity // ignore: cast_nullable_to_non_nullable

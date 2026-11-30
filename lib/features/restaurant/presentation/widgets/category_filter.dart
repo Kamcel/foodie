@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foodie/core/theme/app_dimensions.dart';
-import 'package:foodie/features/restaurant/presentation/widgets/app_chip.dart';
+import 'package:foodie/shared/widgets/foodie_chip.dart';
 
 import 'package:foodie/features/restaurant/data/restaurant_enum.dart';
 
@@ -35,7 +35,7 @@ class CategoryFilter extends StatelessWidget {
       spacing: AppDimensions.spaceXXS,
       runSpacing: 2,
       children: categories.map((category) {
-        return AppChip(
+        return FoodieChip(
           label: category.label,
           icon: category.type != null
               ? Padding(

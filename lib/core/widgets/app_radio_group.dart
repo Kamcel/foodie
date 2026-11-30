@@ -46,7 +46,7 @@ class AppRadioGroup<T> extends StatelessWidget {
                       border: Border.all(
                         color: isSelected
                             ? Theme.of(context).colorScheme.primary
-                            : Colors.black26,
+                            : Theme.of(context).colorScheme.outlineVariant,
                         width: isSelected ? 6.5 : 1.5,
                       ),
                     ),

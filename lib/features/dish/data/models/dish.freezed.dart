@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$CustomizationOption {
   String get id;
   String get name;
-  double get additionalPrice;
+  int get additionalPriceKobo;
   bool get isDefault;
   bool get isAvailable;
   String? get imageUrl;
@@ -39,8 +39,8 @@ mixin _$CustomizationOption {
             other is CustomizationOption &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.additionalPrice, additionalPrice) ||
-                other.additionalPrice == additionalPrice) &&
+            (identical(other.additionalPriceKobo, additionalPriceKobo) ||
+                other.additionalPriceKobo == additionalPriceKobo) &&
             (identical(other.isDefault, isDefault) ||
                 other.isDefault == isDefault) &&
             (identical(other.isAvailable, isAvailable) ||
@@ -51,12 +51,12 @@ mixin _$CustomizationOption {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, name, additionalPrice, isDefault, isAvailable, imageUrl);
+  int get hashCode => Object.hash(runtimeType, id, name, additionalPriceKobo,
+      isDefault, isAvailable, imageUrl);
 
   @override
   String toString() {
-    return 'CustomizationOption(id: $id, name: $name, additionalPrice: $additionalPrice, isDefault: $isDefault, isAvailable: $isAvailable, imageUrl: $imageUrl)';
+    return 'CustomizationOption(id: $id, name: $name, additionalPriceKobo: $additionalPriceKobo, isDefault: $isDefault, isAvailable: $isAvailable, imageUrl: $imageUrl)';
   }
 }
 
@@ -69,7 +69,7 @@ abstract mixin class $CustomizationOptionCopyWith<$Res> {
   $Res call(
       {String id,
       String name,
-      double additionalPrice,
+      int additionalPriceKobo,
       bool isDefault,
       bool isAvailable,
       String? imageUrl});
@@ -90,7 +90,7 @@ class _$CustomizationOptionCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? additionalPrice = null,
+    Object? additionalPriceKobo = null,
     Object? isDefault = null,
     Object? isAvailable = null,
     Object? imageUrl = freezed,
@@ -104,10 +104,10 @@ class _$CustomizationOptionCopyWithImpl<$Res>
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      additionalPrice: null == additionalPrice
-          ? _self.additionalPrice
-          : additionalPrice // ignore: cast_nullable_to_non_nullable
-              as double,
+      additionalPriceKobo: null == additionalPriceKobo
+          ? _self.additionalPriceKobo
+          : additionalPriceKobo // ignore: cast_nullable_to_non_nullable
+              as int,
       isDefault: null == isDefault
           ? _self.isDefault
           : isDefault // ignore: cast_nullable_to_non_nullable
@@ -217,7 +217,7 @@ extension CustomizationOptionPatterns on CustomizationOption {
 
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
-    TResult Function(String id, String name, double additionalPrice,
+    TResult Function(String id, String name, int additionalPriceKobo,
             bool isDefault, bool isAvailable, String? imageUrl)?
         $default, {
     required TResult orElse(),
@@ -225,7 +225,7 @@ extension CustomizationOptionPatterns on CustomizationOption {
     final _that = this;
     switch (_that) {
       case _CustomizationOption() when $default != null:
-        return $default(_that.id, _that.name, _that.additionalPrice,
+        return $default(_that.id, _that.name, _that.additionalPriceKobo,
             _that.isDefault, _that.isAvailable, _that.imageUrl);
       case _:
         return orElse();
@@ -247,14 +247,14 @@ extension CustomizationOptionPatterns on CustomizationOption {
 
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
-    TResult Function(String id, String name, double additionalPrice,
+    TResult Function(String id, String name, int additionalPriceKobo,
             bool isDefault, bool isAvailable, String? imageUrl)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _CustomizationOption():
-        return $default(_that.id, _that.name, _that.additionalPrice,
+        return $default(_that.id, _that.name, _that.additionalPriceKobo,
             _that.isDefault, _that.isAvailable, _that.imageUrl);
       case _:
         throw StateError('Unexpected subclass');
@@ -275,14 +275,14 @@ extension CustomizationOptionPatterns on CustomizationOption {
 
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
-    TResult? Function(String id, String name, double additionalPrice,
+    TResult? Function(String id, String name, int additionalPriceKobo,
             bool isDefault, bool isAvailable, String? imageUrl)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _CustomizationOption() when $default != null:
-        return $default(_that.id, _that.name, _that.additionalPrice,
+        return $default(_that.id, _that.name, _that.additionalPriceKobo,
             _that.isDefault, _that.isAvailable, _that.imageUrl);
       case _:
         return null;
@@ -296,7 +296,7 @@ class _CustomizationOption implements CustomizationOption {
   const _CustomizationOption(
       {required this.id,
       required this.name,
-      this.additionalPrice = 0.0,
+      this.additionalPriceKobo = 0,
       this.isDefault = false,
       this.isAvailable = true,
       this.imageUrl});
@@ -309,7 +309,7 @@ class _CustomizationOption implements CustomizationOption {
   final String name;
   @override
   @JsonKey()
-  final double additionalPrice;
+  final int additionalPriceKobo;
   @override
   @JsonKey()
   final bool isDefault;
@@ -342,8 +342,8 @@ class _CustomizationOption implements CustomizationOption {
             other is _CustomizationOption &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
-            (identical(other.additionalPrice, additionalPrice) ||
-                other.additionalPrice == additionalPrice) &&
+            (identical(other.additionalPriceKobo, additionalPriceKobo) ||
+                other.additionalPriceKobo == additionalPriceKobo) &&
             (identical(other.isDefault, isDefault) ||
                 other.isDefault == isDefault) &&
             (identical(other.isAvailable, isAvailable) ||
@@ -354,12 +354,12 @@ class _CustomizationOption implements CustomizationOption {
 
   @JsonKey(includeFromJson: false, includeToJson: false)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, name, additionalPrice, isDefault, isAvailable, imageUrl);
+  int get hashCode => Object.hash(runtimeType, id, name, additionalPriceKobo,
+      isDefault, isAvailable, imageUrl);
 
   @override
   String toString() {
-    return 'CustomizationOption(id: $id, name: $name, additionalPrice: $additionalPrice, isDefault: $isDefault, isAvailable: $isAvailable, imageUrl: $imageUrl)';
+    return 'CustomizationOption(id: $id, name: $name, additionalPriceKobo: $additionalPriceKobo, isDefault: $isDefault, isAvailable: $isAvailable, imageUrl: $imageUrl)';
   }
 }
 
@@ -374,7 +374,7 @@ abstract mixin class _$CustomizationOptionCopyWith<$Res>
   $Res call(
       {String id,
       String name,
-      double additionalPrice,
+      int additionalPriceKobo,
       bool isDefault,
       bool isAvailable,
       String? imageUrl});
@@ -395,7 +395,7 @@ class __$CustomizationOptionCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? additionalPrice = null,
+    Object? additionalPriceKobo = null,
     Object? isDefault = null,
     Object? isAvailable = null,
     Object? imageUrl = freezed,
@@ -409,10 +409,10 @@ class __$CustomizationOptionCopyWithImpl<$Res>
           ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      additionalPrice: null == additionalPrice
-          ? _self.additionalPrice
-          : additionalPrice // ignore: cast_nullable_to_non_nullable
-              as double,
+      additionalPriceKobo: null == additionalPriceKobo
+          ? _self.additionalPriceKobo
+          : additionalPriceKobo // ignore: cast_nullable_to_non_nullable
+              as int,
       isDefault: null == isDefault
           ? _self.isDefault
           : isDefault // ignore: cast_nullable_to_non_nullable
@@ -954,9 +954,9 @@ mixin _$Dish {
   String get restaurantId;
   String get name;
   String get description;
-  double get basePrice;
+  int get basePriceKobo;
   String get imageUrl;
-  double? get originalPrice;
+  int? get originalPriceKobo;
   List<String> get images;
   String? get videoUrl; // Classification
   List<DishCategory> get categories;
@@ -1000,12 +1000,12 @@ mixin _$Dish {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.description, description) ||
                 other.description == description) &&
-            (identical(other.basePrice, basePrice) ||
-                other.basePrice == basePrice) &&
+            (identical(other.basePriceKobo, basePriceKobo) ||
+                other.basePriceKobo == basePriceKobo) &&
             (identical(other.imageUrl, imageUrl) ||
                 other.imageUrl == imageUrl) &&
-            (identical(other.originalPrice, originalPrice) ||
-                other.originalPrice == originalPrice) &&
+            (identical(other.originalPriceKobo, originalPriceKobo) ||
+                other.originalPriceKobo == originalPriceKobo) &&
             const DeepCollectionEquality().equals(other.images, images) &&
             (identical(other.videoUrl, videoUrl) ||
                 other.videoUrl == videoUrl) &&
@@ -1054,9 +1054,9 @@ mixin _$Dish {
         restaurantId,
         name,
         description,
-        basePrice,
+        basePriceKobo,
         imageUrl,
-        originalPrice,
+        originalPriceKobo,
         const DeepCollectionEquality().hash(images),
         videoUrl,
         const DeepCollectionEquality().hash(categories),
@@ -1082,7 +1082,7 @@ mixin _$Dish {
 
   @override
   String toString() {
-    return 'Dish(id: $id, restaurantId: $restaurantId, name: $name, description: $description, basePrice: $basePrice, imageUrl: $imageUrl, originalPrice: $originalPrice, images: $images, videoUrl: $videoUrl, categories: $categories, dietaryTags: $dietaryTags, allergens: $allergens, spiceLevel: $spiceLevel, status: $status, calories: $calories, customizations: $customizations, isAvailable: $isAvailable, isSoldOut: $isSoldOut, isPopular: $isPopular, isNew: $isNew, isBestseller: $isBestseller, isChefSpecial: $isChefSpecial, dailyLimit: $dailyLimit, prepTime: $prepTime, suggestedPairingIds: $suggestedPairingIds, createdAt: $createdAt, updatedAt: $updatedAt, isActive: $isActive)';
+    return 'Dish(id: $id, restaurantId: $restaurantId, name: $name, description: $description, basePriceKobo: $basePriceKobo, imageUrl: $imageUrl, originalPriceKobo: $originalPriceKobo, images: $images, videoUrl: $videoUrl, categories: $categories, dietaryTags: $dietaryTags, allergens: $allergens, spiceLevel: $spiceLevel, status: $status, calories: $calories, customizations: $customizations, isAvailable: $isAvailable, isSoldOut: $isSoldOut, isPopular: $isPopular, isNew: $isNew, isBestseller: $isBestseller, isChefSpecial: $isChefSpecial, dailyLimit: $dailyLimit, prepTime: $prepTime, suggestedPairingIds: $suggestedPairingIds, createdAt: $createdAt, updatedAt: $updatedAt, isActive: $isActive)';
   }
 }
 
@@ -1096,9 +1096,9 @@ abstract mixin class $DishCopyWith<$Res> {
       String restaurantId,
       String name,
       String description,
-      double basePrice,
+      int basePriceKobo,
       String imageUrl,
-      double? originalPrice,
+      int? originalPriceKobo,
       List<String> images,
       String? videoUrl,
       List<DishCategory> categories,
@@ -1138,9 +1138,9 @@ class _$DishCopyWithImpl<$Res> implements $DishCopyWith<$Res> {
     Object? restaurantId = null,
     Object? name = null,
     Object? description = null,
-    Object? basePrice = null,
+    Object? basePriceKobo = null,
     Object? imageUrl = null,
-    Object? originalPrice = freezed,
+    Object? originalPriceKobo = freezed,
     Object? images = null,
     Object? videoUrl = freezed,
     Object? categories = null,
@@ -1180,18 +1180,18 @@ class _$DishCopyWithImpl<$Res> implements $DishCopyWith<$Res> {
           ? _self.description
           : description // ignore: cast_nullable_to_non_nullable
               as String,
-      basePrice: null == basePrice
-          ? _self.basePrice
-          : basePrice // ignore: cast_nullable_to_non_nullable
-              as double,
+      basePriceKobo: null == basePriceKobo
+          ? _self.basePriceKobo
+          : basePriceKobo // ignore: cast_nullable_to_non_nullable
+              as int,
       imageUrl: null == imageUrl
           ? _self.imageUrl
           : imageUrl // ignore: cast_nullable_to_non_nullable
               as String,
-      originalPrice: freezed == originalPrice
-          ? _self.originalPrice
-          : originalPrice // ignore: cast_nullable_to_non_nullable
-              as double?,
+      originalPriceKobo: freezed == originalPriceKobo
+          ? _self.originalPriceKobo
+          : originalPriceKobo // ignore: cast_nullable_to_non_nullable
+              as int?,
       images: null == images
           ? _self.images
           : images // ignore: cast_nullable_to_non_nullable
@@ -1378,9 +1378,9 @@ extension DishPatterns on Dish {
             String restaurantId,
             String name,
             String description,
-            double basePrice,
+            int basePriceKobo,
             String imageUrl,
-            double? originalPrice,
+            int? originalPriceKobo,
             List<String> images,
             String? videoUrl,
             List<DishCategory> categories,
@@ -1413,9 +1413,9 @@ extension DishPatterns on Dish {
             _that.restaurantId,
             _that.name,
             _that.description,
-            _that.basePrice,
+            _that.basePriceKobo,
             _that.imageUrl,
-            _that.originalPrice,
+            _that.originalPriceKobo,
             _that.images,
             _that.videoUrl,
             _that.categories,
@@ -1462,9 +1462,9 @@ extension DishPatterns on Dish {
             String restaurantId,
             String name,
             String description,
-            double basePrice,
+            int basePriceKobo,
             String imageUrl,
-            double? originalPrice,
+            int? originalPriceKobo,
             List<String> images,
             String? videoUrl,
             List<DishCategory> categories,
@@ -1496,9 +1496,9 @@ extension DishPatterns on Dish {
             _that.restaurantId,
             _that.name,
             _that.description,
-            _that.basePrice,
+            _that.basePriceKobo,
             _that.imageUrl,
-            _that.originalPrice,
+            _that.originalPriceKobo,
             _that.images,
             _that.videoUrl,
             _that.categories,
@@ -1544,9 +1544,9 @@ extension DishPatterns on Dish {
             String restaurantId,
             String name,
             String description,
-            double basePrice,
+            int basePriceKobo,
             String imageUrl,
-            double? originalPrice,
+            int? originalPriceKobo,
             List<String> images,
             String? videoUrl,
             List<DishCategory> categories,
@@ -1578,9 +1578,9 @@ extension DishPatterns on Dish {
             _that.restaurantId,
             _that.name,
             _that.description,
-            _that.basePrice,
+            _that.basePriceKobo,
             _that.imageUrl,
-            _that.originalPrice,
+            _that.originalPriceKobo,
             _that.images,
             _that.videoUrl,
             _that.categories,
@@ -1616,9 +1616,9 @@ class _Dish extends Dish {
       required this.restaurantId,
       required this.name,
       required this.description,
-      required this.basePrice,
+      required this.basePriceKobo,
       required this.imageUrl,
-      this.originalPrice,
+      this.originalPriceKobo,
       final List<String> images = const [],
       this.videoUrl,
       final List<DishCategory> categories = const [],
@@ -1658,11 +1658,11 @@ class _Dish extends Dish {
   @override
   final String description;
   @override
-  final double basePrice;
+  final int basePriceKobo;
   @override
   final String imageUrl;
   @override
-  final double? originalPrice;
+  final int? originalPriceKobo;
   final List<String> _images;
   @override
   @JsonKey()
@@ -1793,12 +1793,12 @@ class _Dish extends Dish {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.description, description) ||
                 other.description == description) &&
-            (identical(other.basePrice, basePrice) ||
-                other.basePrice == basePrice) &&
+            (identical(other.basePriceKobo, basePriceKobo) ||
+                other.basePriceKobo == basePriceKobo) &&
             (identical(other.imageUrl, imageUrl) ||
                 other.imageUrl == imageUrl) &&
-            (identical(other.originalPrice, originalPrice) ||
-                other.originalPrice == originalPrice) &&
+            (identical(other.originalPriceKobo, originalPriceKobo) ||
+                other.originalPriceKobo == originalPriceKobo) &&
             const DeepCollectionEquality().equals(other._images, _images) &&
             (identical(other.videoUrl, videoUrl) ||
                 other.videoUrl == videoUrl) &&
@@ -1848,9 +1848,9 @@ class _Dish extends Dish {
         restaurantId,
         name,
         description,
-        basePrice,
+        basePriceKobo,
         imageUrl,
-        originalPrice,
+        originalPriceKobo,
         const DeepCollectionEquality().hash(_images),
         videoUrl,
         const DeepCollectionEquality().hash(_categories),
@@ -1876,7 +1876,7 @@ class _Dish extends Dish {
 
   @override
   String toString() {
-    return 'Dish(id: $id, restaurantId: $restaurantId, name: $name, description: $description, basePrice: $basePrice, imageUrl: $imageUrl, originalPrice: $originalPrice, images: $images, videoUrl: $videoUrl, categories: $categories, dietaryTags: $dietaryTags, allergens: $allergens, spiceLevel: $spiceLevel, status: $status, calories: $calories, customizations: $customizations, isAvailable: $isAvailable, isSoldOut: $isSoldOut, isPopular: $isPopular, isNew: $isNew, isBestseller: $isBestseller, isChefSpecial: $isChefSpecial, dailyLimit: $dailyLimit, prepTime: $prepTime, suggestedPairingIds: $suggestedPairingIds, createdAt: $createdAt, updatedAt: $updatedAt, isActive: $isActive)';
+    return 'Dish(id: $id, restaurantId: $restaurantId, name: $name, description: $description, basePriceKobo: $basePriceKobo, imageUrl: $imageUrl, originalPriceKobo: $originalPriceKobo, images: $images, videoUrl: $videoUrl, categories: $categories, dietaryTags: $dietaryTags, allergens: $allergens, spiceLevel: $spiceLevel, status: $status, calories: $calories, customizations: $customizations, isAvailable: $isAvailable, isSoldOut: $isSoldOut, isPopular: $isPopular, isNew: $isNew, isBestseller: $isBestseller, isChefSpecial: $isChefSpecial, dailyLimit: $dailyLimit, prepTime: $prepTime, suggestedPairingIds: $suggestedPairingIds, createdAt: $createdAt, updatedAt: $updatedAt, isActive: $isActive)';
   }
 }
 
@@ -1891,9 +1891,9 @@ abstract mixin class _$DishCopyWith<$Res> implements $DishCopyWith<$Res> {
       String restaurantId,
       String name,
       String description,
-      double basePrice,
+      int basePriceKobo,
       String imageUrl,
-      double? originalPrice,
+      int? originalPriceKobo,
       List<String> images,
       String? videoUrl,
       List<DishCategory> categories,
@@ -1933,9 +1933,9 @@ class __$DishCopyWithImpl<$Res> implements _$DishCopyWith<$Res> {
     Object? restaurantId = null,
     Object? name = null,
     Object? description = null,
-    Object? basePrice = null,
+    Object? basePriceKobo = null,
     Object? imageUrl = null,
-    Object? originalPrice = freezed,
+    Object? originalPriceKobo = freezed,
     Object? images = null,
     Object? videoUrl = freezed,
     Object? categories = null,
@@ -1975,18 +1975,18 @@ class __$DishCopyWithImpl<$Res> implements _$DishCopyWith<$Res> {
           ? _self.description
           : description // ignore: cast_nullable_to_non_nullable
               as String,
-      basePrice: null == basePrice
-          ? _self.basePrice
-          : basePrice // ignore: cast_nullable_to_non_nullable
-              as double,
+      basePriceKobo: null == basePriceKobo
+          ? _self.basePriceKobo
+          : basePriceKobo // ignore: cast_nullable_to_non_nullable
+              as int,
       imageUrl: null == imageUrl
           ? _self.imageUrl
           : imageUrl // ignore: cast_nullable_to_non_nullable
               as String,
-      originalPrice: freezed == originalPrice
-          ? _self.originalPrice
-          : originalPrice // ignore: cast_nullable_to_non_nullable
-              as double?,
+      originalPriceKobo: freezed == originalPriceKobo
+          ? _self.originalPriceKobo
+          : originalPriceKobo // ignore: cast_nullable_to_non_nullable
+              as int?,
       images: null == images
           ? _self._images
           : images // ignore: cast_nullable_to_non_nullable

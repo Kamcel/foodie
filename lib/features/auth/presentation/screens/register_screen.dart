@@ -66,7 +66,7 @@ class RegisterScreen extends StatelessWidget {
                       ),
                     ),
                     onPressed: () {
-                      context.push(Routes.upcoming);
+                      context.push(Routes.signup); // social auth not yet implemented
                     },
                     icon: const Icon(FontAwesomeIcons.apple),
                     label: const Text(
@@ -102,7 +102,7 @@ class RegisterScreen extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(vertical: 16),
                           ),
                           onPressed: () {
-                            context.push(Routes.upcoming);
+                            context.push(Routes.signup); // social auth stub
                           },
                           child: const Icon(FontAwesomeIcons.google),
                         ),
@@ -117,7 +117,7 @@ class RegisterScreen extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(vertical: 16),
                           ),
                           onPressed: () {
-                            context.push(Routes.upcoming);
+                            context.push(Routes.signup); // social auth stub
                           },
                           child: const Icon(FontAwesomeIcons.facebook),
                         ),

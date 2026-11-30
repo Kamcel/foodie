@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foodie/core/theme/app_dimensions.dart';
+import 'package:foodie/core/utils/money_formatter.dart';
 import 'package:foodie/features/restaurant/data/models/restaurant.dart';
 
 class RestaurantRatingRow extends StatelessWidget {
@@ -89,9 +90,9 @@ class RestaurantRatingRow extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  restaurant.deliveryFee == 0
+                  restaurant.deliveryFeeKobo == 0
                       ? 'Free'
-                      : 'N${restaurant.deliveryFee}',
+                      : MoneyFormatter.formatKobo(restaurant.deliveryFeeKobo),
                   style: textTheme.bodyLarge
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),

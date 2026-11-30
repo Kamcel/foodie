@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodie/core/router/routes.dart';
+import 'package:foodie/core/theme/app_colors.dart';
 import 'package:foodie/core/theme/app_dimensions.dart';
 import 'package:foodie/core/widgets/app_button.dart';
 import 'package:foodie/core/widgets/app_snackbar.dart';
@@ -133,14 +134,14 @@ class _SignUpEmailScreenState extends ConsumerState<SignUpEmailScreen> {
     if (_emailController.text.isEmpty) {
       return focused ? colors.primary : colors.outlineVariant;
     }
-    return _isEmailValid ? Colors.green : colors.error;
+    return _isEmailValid ? AppColors.success : colors.error;
   }
 
   Color _passwordBorderColor(ColorScheme colors, {bool focused = false}) {
     if (_passwordController.text.isEmpty) {
       return focused ? colors.primary : colors.outlineVariant;
     }
-    return _isPasswordValid ? Colors.green : colors.error;
+    return _isPasswordValid ? AppColors.success : colors.error;
   }
 
   Color _confirmPasswordBorderColor(ColorScheme colors,
@@ -148,7 +149,7 @@ class _SignUpEmailScreenState extends ConsumerState<SignUpEmailScreen> {
     if (_confirmPasswordController.text.isEmpty) {
       return focused ? colors.primary : colors.outlineVariant;
     }
-    return _isConfirmPasswordValid ? Colors.green : colors.error;
+    return _isConfirmPasswordValid ? AppColors.success : colors.error;
   }
 
   // ── Build ─────────────────────────────────────────────────────────────────
@@ -435,20 +436,22 @@ class _SignUpEmailScreenState extends ConsumerState<SignUpEmailScreen> {
   // ── Password rule row widget ──────────────────────────────────────────────
 
   Widget _buildPasswordRule(String label, bool isSatisfied) {
+    final colors = Theme.of(context).colorScheme;
+    final ruleColor = isSatisfied ? AppColors.success : colors.onSurfaceVariant;
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: Row(
         children: [
           Icon(
             isSatisfied ? Icons.check_circle : Icons.circle_outlined,
-            color: isSatisfied ? Colors.green : Colors.grey,
+            color: ruleColor,
             size: 16,
           ),
           const SizedBox(width: 8),
           Text(
             label,
             style: TextStyle(
-              color: isSatisfied ? Colors.green : Colors.grey,
+              color: ruleColor,
               fontSize: 12,
             ),
           ),

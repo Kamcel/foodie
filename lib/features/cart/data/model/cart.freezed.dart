@@ -16,8 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$Cart {
   List<CartItem> get items;
   String? get promoCode;
-  double get deliveryFee;
-  double get taxFee;
+  int get deliveryFeeKobo;
+  int get taxFeeKobo;
 
   /// Create a copy of Cart
   /// with the given fields replaced by the non-null parameter values.
@@ -37,9 +37,10 @@ mixin _$Cart {
             const DeepCollectionEquality().equals(other.items, items) &&
             (identical(other.promoCode, promoCode) ||
                 other.promoCode == promoCode) &&
-            (identical(other.deliveryFee, deliveryFee) ||
-                other.deliveryFee == deliveryFee) &&
-            (identical(other.taxFee, taxFee) || other.taxFee == taxFee));
+            (identical(other.deliveryFeeKobo, deliveryFeeKobo) ||
+                other.deliveryFeeKobo == deliveryFeeKobo) &&
+            (identical(other.taxFeeKobo, taxFeeKobo) ||
+                other.taxFeeKobo == taxFeeKobo));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,12 +49,12 @@ mixin _$Cart {
       runtimeType,
       const DeepCollectionEquality().hash(items),
       promoCode,
-      deliveryFee,
-      taxFee);
+      deliveryFeeKobo,
+      taxFeeKobo);
 
   @override
   String toString() {
-    return 'Cart(items: $items, promoCode: $promoCode, deliveryFee: $deliveryFee, taxFee: $taxFee)';
+    return 'Cart(items: $items, promoCode: $promoCode, deliveryFeeKobo: $deliveryFeeKobo, taxFeeKobo: $taxFeeKobo)';
   }
 }
 
@@ -65,8 +66,8 @@ abstract mixin class $CartCopyWith<$Res> {
   $Res call(
       {List<CartItem> items,
       String? promoCode,
-      double deliveryFee,
-      double taxFee});
+      int deliveryFeeKobo,
+      int taxFeeKobo});
 }
 
 /// @nodoc
@@ -83,8 +84,8 @@ class _$CartCopyWithImpl<$Res> implements $CartCopyWith<$Res> {
   $Res call({
     Object? items = null,
     Object? promoCode = freezed,
-    Object? deliveryFee = null,
-    Object? taxFee = null,
+    Object? deliveryFeeKobo = null,
+    Object? taxFeeKobo = null,
   }) {
     return _then(_self.copyWith(
       items: null == items
@@ -95,14 +96,14 @@ class _$CartCopyWithImpl<$Res> implements $CartCopyWith<$Res> {
           ? _self.promoCode
           : promoCode // ignore: cast_nullable_to_non_nullable
               as String?,
-      deliveryFee: null == deliveryFee
-          ? _self.deliveryFee
-          : deliveryFee // ignore: cast_nullable_to_non_nullable
-              as double,
-      taxFee: null == taxFee
-          ? _self.taxFee
-          : taxFee // ignore: cast_nullable_to_non_nullable
-              as double,
+      deliveryFeeKobo: null == deliveryFeeKobo
+          ? _self.deliveryFeeKobo
+          : deliveryFeeKobo // ignore: cast_nullable_to_non_nullable
+              as int,
+      taxFeeKobo: null == taxFeeKobo
+          ? _self.taxFeeKobo
+          : taxFeeKobo // ignore: cast_nullable_to_non_nullable
+              as int,
     ));
   }
 }
@@ -201,15 +202,15 @@ extension CartPatterns on Cart {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>(
     TResult Function(List<CartItem> items, String? promoCode,
-            double deliveryFee, double taxFee)?
+            int deliveryFeeKobo, int taxFeeKobo)?
         $default, {
     required TResult orElse(),
   }) {
     final _that = this;
     switch (_that) {
       case _Cart() when $default != null:
-        return $default(
-            _that.items, _that.promoCode, _that.deliveryFee, _that.taxFee);
+        return $default(_that.items, _that.promoCode, _that.deliveryFeeKobo,
+            _that.taxFeeKobo);
       case _:
         return orElse();
     }
@@ -231,14 +232,14 @@ extension CartPatterns on Cart {
   @optionalTypeArgs
   TResult when<TResult extends Object?>(
     TResult Function(List<CartItem> items, String? promoCode,
-            double deliveryFee, double taxFee)
+            int deliveryFeeKobo, int taxFeeKobo)
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _Cart():
-        return $default(
-            _that.items, _that.promoCode, _that.deliveryFee, _that.taxFee);
+        return $default(_that.items, _that.promoCode, _that.deliveryFeeKobo,
+            _that.taxFeeKobo);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -259,14 +260,14 @@ extension CartPatterns on Cart {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>(
     TResult? Function(List<CartItem> items, String? promoCode,
-            double deliveryFee, double taxFee)?
+            int deliveryFeeKobo, int taxFeeKobo)?
         $default,
   ) {
     final _that = this;
     switch (_that) {
       case _Cart() when $default != null:
-        return $default(
-            _that.items, _that.promoCode, _that.deliveryFee, _that.taxFee);
+        return $default(_that.items, _that.promoCode, _that.deliveryFeeKobo,
+            _that.taxFeeKobo);
       case _:
         return null;
     }
@@ -279,8 +280,8 @@ class _Cart extends Cart {
   const _Cart(
       {final List<CartItem> items = const [],
       this.promoCode,
-      this.deliveryFee = 0.0,
-      this.taxFee = 0.0})
+      this.deliveryFeeKobo = 0,
+      this.taxFeeKobo = 0})
       : _items = items,
         super._();
   factory _Cart.fromJson(Map<String, dynamic> json) => _$CartFromJson(json);
@@ -298,10 +299,10 @@ class _Cart extends Cart {
   final String? promoCode;
   @override
   @JsonKey()
-  final double deliveryFee;
+  final int deliveryFeeKobo;
   @override
   @JsonKey()
-  final double taxFee;
+  final int taxFeeKobo;
 
   /// Create a copy of Cart
   /// with the given fields replaced by the non-null parameter values.
@@ -326,9 +327,10 @@ class _Cart extends Cart {
             const DeepCollectionEquality().equals(other._items, _items) &&
             (identical(other.promoCode, promoCode) ||
                 other.promoCode == promoCode) &&
-            (identical(other.deliveryFee, deliveryFee) ||
-                other.deliveryFee == deliveryFee) &&
-            (identical(other.taxFee, taxFee) || other.taxFee == taxFee));
+            (identical(other.deliveryFeeKobo, deliveryFeeKobo) ||
+                other.deliveryFeeKobo == deliveryFeeKobo) &&
+            (identical(other.taxFeeKobo, taxFeeKobo) ||
+                other.taxFeeKobo == taxFeeKobo));
   }
 
   @JsonKey(includeFromJson: false, includeToJson: false)
@@ -337,12 +339,12 @@ class _Cart extends Cart {
       runtimeType,
       const DeepCollectionEquality().hash(_items),
       promoCode,
-      deliveryFee,
-      taxFee);
+      deliveryFeeKobo,
+      taxFeeKobo);
 
   @override
   String toString() {
-    return 'Cart(items: $items, promoCode: $promoCode, deliveryFee: $deliveryFee, taxFee: $taxFee)';
+    return 'Cart(items: $items, promoCode: $promoCode, deliveryFeeKobo: $deliveryFeeKobo, taxFeeKobo: $taxFeeKobo)';
   }
 }
 
@@ -355,8 +357,8 @@ abstract mixin class _$CartCopyWith<$Res> implements $CartCopyWith<$Res> {
   $Res call(
       {List<CartItem> items,
       String? promoCode,
-      double deliveryFee,
-      double taxFee});
+      int deliveryFeeKobo,
+      int taxFeeKobo});
 }
 
 /// @nodoc
@@ -373,8 +375,8 @@ class __$CartCopyWithImpl<$Res> implements _$CartCopyWith<$Res> {
   $Res call({
     Object? items = null,
     Object? promoCode = freezed,
-    Object? deliveryFee = null,
-    Object? taxFee = null,
+    Object? deliveryFeeKobo = null,
+    Object? taxFeeKobo = null,
   }) {
     return _then(_Cart(
       items: null == items
@@ -385,14 +387,14 @@ class __$CartCopyWithImpl<$Res> implements _$CartCopyWith<$Res> {
           ? _self.promoCode
           : promoCode // ignore: cast_nullable_to_non_nullable
               as String?,
-      deliveryFee: null == deliveryFee
-          ? _self.deliveryFee
-          : deliveryFee // ignore: cast_nullable_to_non_nullable
-              as double,
-      taxFee: null == taxFee
-          ? _self.taxFee
-          : taxFee // ignore: cast_nullable_to_non_nullable
-              as double,
+      deliveryFeeKobo: null == deliveryFeeKobo
+          ? _self.deliveryFeeKobo
+          : deliveryFeeKobo // ignore: cast_nullable_to_non_nullable
+              as int,
+      taxFeeKobo: null == taxFeeKobo
+          ? _self.taxFeeKobo
+          : taxFeeKobo // ignore: cast_nullable_to_non_nullable
+              as int,
     ));
   }
 }

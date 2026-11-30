@@ -31,7 +31,7 @@ class MediumRestaurantCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(AppDimensions.radiusMD),
             boxShadow: [
               BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.07),
+                  color: colors.shadow.withValues(alpha: 0.07),
                   blurRadius: AppDimensions.radiusMD,
                   offset: const Offset(0, 4))
             ]),

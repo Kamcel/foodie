@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:foodie/core/router/routes.dart';
+import 'package:foodie/core/theme/app_colors.dart';
 import 'package:foodie/core/theme/app_dimensions.dart';
 import 'package:foodie/core/widgets/app_button.dart';
 import 'package:foodie/core/widgets/app_snackbar.dart';
@@ -129,14 +130,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (_emailController.text.isEmpty) {
       return focused ? colors.primary : colors.outlineVariant;
     }
-    return _isEmailValid ? Colors.green : colors.error;
+    return _isEmailValid ? AppColors.success : colors.error;
   }
 
   Color _passwordBorderColor(ColorScheme colors, {bool focused = false}) {
     if (_passwordController.text.isEmpty) {
       return focused ? colors.primary : colors.outlineVariant;
     }
-    return _isPasswordValid ? Colors.green : colors.error;
+    return _isPasswordValid ? AppColors.success : colors.error;
   }
 
   // ── Build ────────────────────────────────────────────────────────────────────
@@ -373,20 +374,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   // isSatisfied drives both the icon choice and the text colour,
   // so the entire row lights up green when the rule is met.
   Widget _buildPasswordRule(String label, bool isSatisfied) {
+    final colors = Theme.of(context).colorScheme;
+    final ruleColor = isSatisfied ? AppColors.success : colors.onSurfaceVariant;
     return Padding(
       padding: const EdgeInsets.only(bottom: 4),
       child: Row(
         children: [
           Icon(
             isSatisfied ? Icons.check_circle : Icons.circle_outlined,
-            color: isSatisfied ? Colors.green : Colors.grey,
+            color: ruleColor,
             size: 16,
           ),
           const SizedBox(width: 8),
           Text(
             label,
             style: TextStyle(
-              color: isSatisfied ? Colors.green : Colors.grey,
+              color: ruleColor,
               fontSize: 12,
             ),
           ),

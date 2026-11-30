@@ -69,20 +69,21 @@ enum DishStatus {
 
 enum PortionSize {
   @JsonValue('small')
-  small('Small', 'S', 0.0),
+  small('Small', 'S', 0),
   @JsonValue('medium')
-  medium('Medium', 'M', 2.0),
+  medium('Medium', 'M', 50000),
   @JsonValue('large')
-  large('Large', 'L', 4.0),
+  large('Large', 'L', 100000),
   @JsonValue('extraLarge')
-  extraLarge('Extra Large', 'XL', 6.0),
+  extraLarge('Extra Large', 'XL', 150000),
   @JsonValue('family')
-  family('Family Size', 'FAM', 10.0);
+  family('Family Size', 'FAM', 250000);
 
   final String displayName;
   final String shortName;
-  final double extraCharge;
-  const PortionSize(this.displayName, this.shortName, this.extraCharge);
+  /// Extra charge in kobo
+  final int extraChargeKobo;
+  const PortionSize(this.displayName, this.shortName, this.extraChargeKobo);
 }
 
 // ==================== CUSTOMIZATION TYPE ====================

@@ -89,7 +89,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
 
     if (_currentPage == _totalPage - 1) {
       ref.read(profileProvider.notifier).saveProfile();
-      context.goNamed('upcoming');
+      context.goNamed('home');
     }
   }
 
@@ -146,7 +146,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
         showSkip: true,
         onSkip: () {
           ref.read(profileProvider.notifier).saveProfile();
-          context.goNamed('upcoming'); //TODO: wire to home when page is ready
+          context.goNamed('home'); // profile setup complete → home
         },
       ),
       body: SafeArea(

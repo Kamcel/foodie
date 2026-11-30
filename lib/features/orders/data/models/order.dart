@@ -1,3 +1,4 @@
+import 'package:foodie/core/utils/money_formatter.dart';
 import 'package:foodie/features/cart/data/model/cart_item.dart';
 import 'package:foodie/features/orders/data/models/order_status.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -17,7 +18,7 @@ abstract class Order with _$Order {
     required List<CartItem> items,
     required OrderStatus status,
     required DateTime createdAt,
-    required double totalAmount,
+    required int totalKobo,
     String? deliveryAddress,
     int? rating,
     String? riderName,
@@ -40,7 +41,7 @@ abstract class Order with _$Order {
   int get itemCount => items.fold(0, (sum, item) => sum + item.quantity);
 
   // UI formatters
-  String get formattedTotal => '₦${NumberFormat('#,###').format(totalAmount)}';
+  String get formattedTotal => MoneyFormatter.formatKobo(totalKobo);
 
   String get formattedDate {
     return DateFormat('dd MMM yyyy, hh:mm a').format(createdAt);

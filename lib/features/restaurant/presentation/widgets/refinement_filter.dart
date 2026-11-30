@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foodie/core/theme/app_dimensions.dart';
-import 'package:foodie/features/restaurant/presentation/widgets/app_chip.dart';
+import 'package:foodie/shared/widgets/foodie_chip.dart';
 
 enum RefinementType {
   filters('Filters'),
@@ -31,7 +31,7 @@ class RefinementFilter extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppDimensions.spaceSM),
       child: Row(
         children: RefinementType.values.map((refine) {
-          return AppChip(
+          return FoodieChip(
               label: refine.label,
               isSelected: refine == RefinementType.filters
                   ? false

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:foodie/core/utils/money_formatter.dart';
 
 class AddToCartButton extends StatelessWidget {
-  final double price;
+  /// Total price in kobo
+  final int priceKobo;
   final VoidCallback? onPressed;
   const AddToCartButton(
-      {super.key, required this.onPressed, required this.price});
+      {super.key, required this.onPressed, required this.priceKobo});
 
   @override
   Widget build(BuildContext context) {
@@ -13,8 +15,8 @@ class AddToCartButton extends StatelessWidget {
     return ElevatedButton(
         style: ElevatedButton.styleFrom(
             backgroundColor: colors.primary,
-            foregroundColor: Colors.white,
-            minimumSize: Size(double.infinity, 48),
+            foregroundColor: colors.onPrimary,
+            minimumSize: const Size(double.infinity, 48),
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
         onPressed: onPressed,
@@ -23,14 +25,14 @@ class AddToCartButton extends StatelessWidget {
           children: [
             Text(
               'Add to Cart',
-              style: textTheme.titleMedium!.copyWith(color: Colors.white),
+              style: textTheme.titleMedium!.copyWith(color: colors.onPrimary),
             ),
-            SizedBox(
+            const SizedBox(
               width: 8,
             ),
             Text(
-              '₦${price.toStringAsFixed(2)}',
-              style: textTheme.titleMedium!.copyWith(color: Colors.white),
+              MoneyFormatter.formatKobo(priceKobo),
+              style: textTheme.titleMedium!.copyWith(color: colors.onPrimary),
             )
           ],
         ));

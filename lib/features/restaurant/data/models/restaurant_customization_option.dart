@@ -14,7 +14,7 @@ abstract class RestaurantCustomizationOption
     // F -- Fields
     required String id,
     required String name,
-    @Default(0.0) double additionalPrice,
+    @Default(0) int additionalPriceKobo,
     @Default(false) bool isDefault,
     @Default(true) bool isAvailable,
     String? imageUrl,

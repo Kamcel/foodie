@@ -31,7 +31,7 @@ class PromoCard extends StatelessWidget {
             ElevatedButton(
               onPressed: () {},
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white,
+                backgroundColor: colors.onPrimary,
                 foregroundColor: colors.primary,
               ),
               child: const Text('Claim offer'),

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:foodie/core/theme/app_colors.dart';
 import 'package:foodie/core/theme/app_dimensions.dart';
+import 'package:foodie/core/utils/money_formatter.dart';
 import 'package:foodie/features/restaurant/data/models/restaurant.dart';
 
 class Metarow extends StatelessWidget {
@@ -28,12 +29,12 @@ class Metarow extends StatelessWidget {
           width: AppDimensions.spaceXXS,
         ),
         Text(
-          r.deliveryFee == 0.0
+          r.deliveryFeeKobo == 0
               ? 'Free delivery'
-              : 'N${r.deliveryFee.toString()}',
+              : MoneyFormatter.formatKobo(r.deliveryFeeKobo),
           style: textTheme.bodySmall?.copyWith(
-              color: r.deliveryFee == 0 ? AppColors.success : null,
-              fontWeight: r.deliveryFee == 0 ? FontWeight.w500 : null),
+              color: r.deliveryFeeKobo == 0 ? AppColors.success : null,
+              fontWeight: r.deliveryFeeKobo == 0 ? FontWeight.w500 : null),
         ),
         SizedBox(
           width: AppDimensions.spaceSM,

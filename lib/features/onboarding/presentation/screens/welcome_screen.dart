@@ -150,12 +150,12 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                           },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: colors.primary,
-                            foregroundColor: Colors.white,
+                            foregroundColor: colors.onPrimary,
                           ),
                           child: Text(
                             isLastPage ? 'Get Started' : 'Next',
                             style: textTheme.bodyLarge?.copyWith(
-                              color: Colors.white,
+                              color: colors.onPrimary,
                               fontWeight: FontWeight.bold,
                             ),
                           ),

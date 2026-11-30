@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:foodie/core/theme/app_colors.dart';
 import 'package:foodie/core/theme/app_dimensions.dart';
 import 'package:foodie/core/widgets/app_button.dart';
 import 'package:foodie/core/widgets/app_snackbar.dart';
@@ -52,7 +53,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     if (_emailController.text.isEmpty) {
       return focused ? colors.primary : colors.outlineVariant;
     }
-    return _isEmailValid ? Colors.green : colors.error;
+    return _isEmailValid ? AppColors.success : colors.error;
   }
 
   @override

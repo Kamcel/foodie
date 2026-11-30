@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:foodie/core/utils/money_formatter.dart';
 
-class AppCheckboxTile extends StatelessWidget {
+/// Selectable customization/topping tile displaying an integer kobo surcharge.
+class ToppingCheckboxTile extends StatelessWidget {
   final String name;
-  final double price;
+
+  /// Additional price in kobo (integer). Zero means free.
+  final int priceKobo;
   final bool isSelected;
   final VoidCallback onTap;
 
-  const AppCheckboxTile({
+  const ToppingCheckboxTile({
     super.key,
     required this.name,
-    required this.price,
+    required this.priceKobo,
     required this.isSelected,
     required this.onTap,
   });
@@ -24,7 +28,9 @@ class AppCheckboxTile extends StatelessWidget {
         child: Row(
           children: [
             Expanded(child: Text(name)),
-            Text('+₦${price.toStringAsFixed(2)}'),
+            Text(
+              priceKobo > 0 ? '+${MoneyFormatter.formatKobo(priceKobo)}' : 'Free',
+            ),
             const SizedBox(width: 16),
             Container(
               height: 22,
@@ -38,7 +44,7 @@ class AppCheckboxTile extends StatelessWidget {
                 ),
               ),
               child: isSelected
-                  ? const Icon(Icons.check, size: 16, color: Colors.white)
+                  ? Icon(Icons.check, size: 16, color: colors.onPrimary)
                   : null,
             ),
           ],

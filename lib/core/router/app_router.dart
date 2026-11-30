@@ -6,7 +6,6 @@ import 'package:foodie/features/auth/presentation/screens/otp_verification_scree
 import 'package:foodie/features/auth/presentation/screens/login_screen.dart';
 import 'package:foodie/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:foodie/features/auth/presentation/screens/sign_up_email_screen.dart';
-import 'package:foodie/features/auth/presentation/screens/upcoming_screen.dart';
 import 'package:foodie/features/auth/presentation/screens/register_screen.dart';
 import 'package:foodie/features/cart/presentation/screens/cart_screen.dart';
 import 'package:foodie/features/dish/data/models/dish.dart';
@@ -103,10 +102,6 @@ GoRouter createRouter({String? initialLocation}) {
           path: '/forgot-password',
           name: 'forgot-password',
           builder: (context, state) => const ForgotPasswordScreen()),
-      GoRoute(
-          path: '/upcoming',
-          name: 'upcoming',
-          builder: (context, state) => const UpcomingScreen()),
       GoRoute(
           path: '/profile-setup',
           name: 'profile-setup',

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:foodie/core/theme/app_dimensions.dart';
+import 'package:foodie/core/utils/money_formatter.dart';
 import 'package:foodie/core/widgets/quantity_selector.dart';
 import 'package:foodie/features/cart/data/model/cart_item.dart';
 
@@ -72,7 +73,7 @@ class CartTile extends StatelessWidget {
                         onDecrement: onDecrement,
                       ),
                       Text(
-                        '₦${item.basePrice.toStringAsFixed(2)}',
+                        MoneyFormatter.formatKobo(item.basePriceKobo),
                         style: textTheme.bodyLarge
                             ?.copyWith(fontWeight: FontWeight.bold),
                       ),

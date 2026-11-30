@@ -10,7 +10,7 @@ _CustomizationOption _$CustomizationOptionFromJson(Map<String, dynamic> json) =>
     _CustomizationOption(
       id: json['id'] as String,
       name: json['name'] as String,
-      additionalPrice: (json['additionalPrice'] as num?)?.toDouble() ?? 0.0,
+      additionalPriceKobo: (json['additionalPriceKobo'] as num?)?.toInt() ?? 0,
       isDefault: json['isDefault'] as bool? ?? false,
       isAvailable: json['isAvailable'] as bool? ?? true,
       imageUrl: json['imageUrl'] as String?,
@@ -21,7 +21,7 @@ Map<String, dynamic> _$CustomizationOptionToJson(
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
-      'additionalPrice': instance.additionalPrice,
+      'additionalPriceKobo': instance.additionalPriceKobo,
       'isDefault': instance.isDefault,
       'isAvailable': instance.isAvailable,
       'imageUrl': instance.imageUrl,
@@ -68,9 +68,9 @@ _Dish _$DishFromJson(Map<String, dynamic> json) => _Dish(
       restaurantId: json['restaurantId'] as String,
       name: json['name'] as String,
       description: json['description'] as String,
-      basePrice: (json['basePrice'] as num).toDouble(),
+      basePriceKobo: (json['basePriceKobo'] as num).toInt(),
       imageUrl: json['imageUrl'] as String,
-      originalPrice: (json['originalPrice'] as num?)?.toDouble(),
+      originalPriceKobo: (json['originalPriceKobo'] as num?)?.toInt(),
       images: (json['images'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
@@ -122,9 +122,9 @@ Map<String, dynamic> _$DishToJson(_Dish instance) => <String, dynamic>{
       'restaurantId': instance.restaurantId,
       'name': instance.name,
       'description': instance.description,
-      'basePrice': instance.basePrice,
+      'basePriceKobo': instance.basePriceKobo,
       'imageUrl': instance.imageUrl,
-      'originalPrice': instance.originalPrice,
+      'originalPriceKobo': instance.originalPriceKobo,
       'images': instance.images,
       'videoUrl': instance.videoUrl,
       'categories':

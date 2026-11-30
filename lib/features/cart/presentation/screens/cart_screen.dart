@@ -79,11 +79,11 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                         direction: DismissDirection.endToStart,
                         onDismissed: (_) => cartNotifier.removeItem(item.id),
                         background: Container(
-                          color: colors.errorContainer,
+                          color: colors.error,
                           alignment: Alignment.centerRight,
                           padding: const EdgeInsets.symmetric(
                               horizontal: AppDimensions.spaceMD),
-                          child: const Icon(Icons.delete, color: Colors.white),
+                          child: Icon(Icons.delete, color: colors.onError),
                         ),
                         child: CartTile(
                           item: item,
@@ -119,7 +119,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             const Text('Subtotal'),
-                            Text('₦${state.subtotal.toStringAsFixed(2)}'),
+                            Text(state.formattedSubtotal),
                           ],
                         ),
                         SizedBox(height: AppDimensions.spaceXS),
@@ -127,7 +127,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             const Text('Delivery Fee'),
-                            Text('₦${state.deliveryFee.toStringAsFixed(2)}'),
+                            Text(state.formattedDeliveryFee),
                           ],
                         ),
                         Divider(height: AppDimensions.spaceMD),
@@ -136,7 +136,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                           children: [
                             Text('Total',
                                 style: Theme.of(context).textTheme.titleMedium),
-                            Text('₦${state.total.toStringAsFixed(2)}',
+                            Text(state.formattedTotal,
                                 style: Theme.of(context)
                                     .textTheme
                                     .titleMedium), // Replace with dynamic total
@@ -165,7 +165,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                                   items: List.from(currentCart.items),
                                   status: OrderStatus.active,
                                   createdAt: DateTime.now(),
-                                  totalAmount: currentCart.total,
+                                  totalKobo: currentCart.totalKobo,
                                   riderName: 'Marcel(Biker)',
                                   deliveryAddress: '123, HiddenVille, Nigeria',
                                   estimatedDeliveryTime: '30 seconds');
@@ -181,7 +181,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
                         padding: const EdgeInsets.symmetric(
                             vertical: AppDimensions.spaceSM),
                         child: Text(
-                            'Proceed to Checkout • ₦${state.total.toStringAsFixed(2)}'),
+                            'Proceed to Checkout • ${state.formattedTotal}'),
                       ))
                 ],
               ),

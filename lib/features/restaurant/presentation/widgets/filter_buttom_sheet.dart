@@ -3,8 +3,7 @@ import 'package:foodie/core/theme/app_dimensions.dart';
 import 'package:foodie/core/widgets/app_button.dart';
 import 'package:foodie/features/profile/data/enums.dart';
 import 'package:foodie/features/restaurant/data/restaurant_enum.dart';
-import 'package:foodie/features/restaurant/presentation/widgets/app_chip.dart';
-import 'package:foodie/features/restaurant/presentation/widgets/app_chip_two.dart';
+import 'package:foodie/shared/widgets/foodie_chip.dart';
 
 class Filter extends StatefulWidget {
   final Set<CuisineType> initialCusines;
@@ -115,7 +114,7 @@ class _FilterState extends State<Filter> {
               spacing: AppDimensions.spaceXS,
               runSpacing: AppDimensions.spaceXS,
               children: CuisineType.values.map((cuisine) {
-                return AppChip(
+                return FoodieChip(
                     label: cuisine.displayName,
                     isSelected: _selectedCuisines.contains(cuisine),
                     onSelected: (_) {
@@ -148,8 +147,9 @@ class _FilterState extends State<Filter> {
                   return Padding(
                     padding:
                         const EdgeInsets.only(right: AppDimensions.spaceXS),
-                    child: AppChipTwo(
+                    child: FoodieChip(
                         label: price.label,
+                        compact: true,
                         isSelected: price == _selectedPriceRange,
                         onSelected: (_) {
                           setState(() {
@@ -180,7 +180,7 @@ class _FilterState extends State<Filter> {
               spacing: AppDimensions.spaceXS,
               runSpacing: AppDimensions.spaceXS,
               children: DietaryPreference.values.map((dietary) {
-                return AppChip(
+                return FoodieChip(
                     label: dietary.displayName,
                     isSelected: _selectedDietaryPreferences.contains(dietary),
                     onSelected: (_) {
@@ -210,7 +210,7 @@ class _FilterState extends State<Filter> {
               spacing: AppDimensions.spaceXS,
               runSpacing: AppDimensions.spaceXS,
               children: SortBy.values.map((sort) {
-                return AppChip(
+                return FoodieChip(
                     label: sort.displayName,
                     isSelected: sort == _selectedSortBy,
                     onSelected: (_) {

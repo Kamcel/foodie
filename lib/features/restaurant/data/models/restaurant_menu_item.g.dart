@@ -11,8 +11,8 @@ _RestaurantMenuItem _$RestaurantMenuItemFromJson(Map<String, dynamic> json) =>
       id: json['id'] as String,
       name: json['name'] as String,
       description: json['description'] as String,
-      basePrice: (json['basePrice'] as num).toDouble(),
-      originalPrice: (json['originalPrice'] as num?)?.toDouble(),
+      basePriceKobo: (json['basePriceKobo'] as num).toInt(),
+      originalPriceKobo: (json['originalPriceKobo'] as num?)?.toInt(),
       images: (json['images'] as List<dynamic>?)
               ?.map((e) => e as String)
               .toList() ??
@@ -44,8 +44,8 @@ Map<String, dynamic> _$RestaurantMenuItemToJson(_RestaurantMenuItem instance) =>
       'id': instance.id,
       'name': instance.name,
       'description': instance.description,
-      'basePrice': instance.basePrice,
-      'originalPrice': instance.originalPrice,
+      'basePriceKobo': instance.basePriceKobo,
+      'originalPriceKobo': instance.originalPriceKobo,
       'images': instance.images,
       'status': _$MenuItemStatusEnumMap[instance.status]!,
       'dietaryTags': instance.dietaryTags

@@ -9,7 +9,7 @@ final List<Dish> mockDishes = [
     name: 'The Classic Smash',
     description:
         'Double smash patty, American cheese, special sauce, pickles, onions on a brioche bun',
-    basePrice: 13.99,
+    basePriceKobo: 349800,
     imageUrl:
         'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400',
     categories: [DishCategory.popular, DishCategory.burgers],
@@ -29,7 +29,7 @@ final List<Dish> mockDishes = [
     name: 'Crispy Chicken Sandwich',
     description:
         'Fried chicken thigh, honey butter, pickled jalapeños, coleslaw',
-    basePrice: 12.49,
+    basePriceKobo: 312200,
     imageUrl: 'https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?w=400',
     categories: [DishCategory.popular, DishCategory.burgers],
     dietaryTags: [],
@@ -47,8 +47,8 @@ final List<Dish> mockDishes = [
     name: 'Double Stack Deluxe',
     description:
         'Two beef patties, double cheese, bacon, caramelized onions, BBQ sauce',
-    basePrice: 15.99,
-    originalPrice: 18.99,
+    basePriceKobo: 399800,
+    originalPriceKobo: 474800,
     imageUrl: 'https://images.unsplash.com/photo-1558030006-450675393462?w=400',
     categories: [DishCategory.popular, DishCategory.burgers],
     dietaryTags: [],
@@ -68,7 +68,7 @@ final List<Dish> mockDishes = [
     restaurantId: '1',
     name: 'Bacon Ranch Burger',
     description: 'Beef patty, crispy bacon, ranch sauce, lettuce, tomato',
-    basePrice: 14.99,
+    basePriceKobo: 374800,
     imageUrl:
         'https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?w=400',
     categories: [DishCategory.burgers],
@@ -85,7 +85,7 @@ final List<Dish> mockDishes = [
     restaurantId: '1',
     name: 'Classic Cheeseburger',
     description: 'Single patty, cheddar cheese, ketchup, mustard, pickles',
-    basePrice: 11.99,
+    basePriceKobo: 299800,
     imageUrl: 'https://images.unsplash.com/photo-1561758033-7e924f619b47?w=400',
     categories: [DishCategory.burgers],
     dietaryTags: [],
@@ -102,7 +102,7 @@ final List<Dish> mockDishes = [
     name: 'Garden Veggie Burger',
     description:
         'Plant-based patty, avocado, sprouts, vegan mayo, whole wheat bun',
-    basePrice: 10.99,
+    basePriceKobo: 274800,
     imageUrl:
         'https://images.unsplash.com/photo-1520072959219-c595dc870360?w=400',
     categories: [DishCategory.burgers],
@@ -121,7 +121,7 @@ final List<Dish> mockDishes = [
     restaurantId: '1',
     name: 'Crinkle Cut Fries',
     description: 'Golden crispy crinkle fries with sea salt',
-    basePrice: 4.99,
+    basePriceKobo: 124800,
     imageUrl:
         'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=400',
     categories: [DishCategory.sides],
@@ -139,7 +139,7 @@ final List<Dish> mockDishes = [
     name: 'Beer Battered Onion Rings',
     description:
         'Thick-cut onions in crispy beer batter, served with ranch dip',
-    basePrice: 5.99,
+    basePriceKobo: 149800,
     imageUrl:
         'https://images.unsplash.com/photo-1639024471283-03518883512d?w=400',
     categories: [DishCategory.sides],
@@ -156,7 +156,7 @@ final List<Dish> mockDishes = [
     restaurantId: '1',
     name: 'Creamy Coleslaw',
     description: 'Fresh cabbage, carrots, creamy dressing',
-    basePrice: 3.99,
+    basePriceKobo: 99800,
     imageUrl:
         'https://images.unsplash.com/photo-1627466333772-60aa5d5c66ab?w=400',
     categories: [DishCategory.sides],
@@ -175,7 +175,7 @@ final List<Dish> mockDishes = [
     restaurantId: '1',
     name: 'Classic Milkshake',
     description: 'Vanilla ice cream, whole milk, whipped cream, cherry on top',
-    basePrice: 6.99,
+    basePriceKobo: 174800,
     imageUrl:
         'https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=400',
     categories: [DishCategory.drinks],
@@ -192,7 +192,7 @@ final List<Dish> mockDishes = [
     restaurantId: '1',
     name: 'Fresh Lemonade',
     description: 'Hand-squeezed lemons, cane sugar, mint, ice',
-    basePrice: 3.99,
+    basePriceKobo: 99800,
     imageUrl:
         'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=400',
     categories: [DishCategory.drinks],
@@ -209,7 +209,7 @@ final List<Dish> mockDishes = [
     restaurantId: '1',
     name: 'Southern Iced Tea',
     description: 'Freshly brewed black tea, lemon, ice',
-    basePrice: 2.99,
+    basePriceKobo: 74800,
     imageUrl: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400',
     categories: [DishCategory.drinks],
     dietaryTags: [DishDietaryTag.vegan, DishDietaryTag.glutenFree],
@@ -227,7 +227,7 @@ final List<Dish> mockDishes = [
     restaurantId: '1',
     name: 'Triple Chocolate Brownie',
     description: 'Warm chocolate brownie, vanilla ice cream, fudge drizzle',
-    basePrice: 5.99,
+    basePriceKobo: 149800,
     imageUrl:
         'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400',
     categories: [DishCategory.desserts],
@@ -244,7 +244,7 @@ final List<Dish> mockDishes = [
     restaurantId: '1',
     name: 'Vanilla Bean Ice Cream',
     description: 'Madagascar vanilla, three scoops, waffle cone pieces',
-    basePrice: 4.99,
+    basePriceKobo: 124800,
     imageUrl: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=400',
     categories: [DishCategory.desserts],
     dietaryTags: [DishDietaryTag.vegetarian, DishDietaryTag.glutenFree],
@@ -261,7 +261,7 @@ final List<Dish> mockDishes = [
     name: 'Cinnamon Sugar Churros',
     description:
         'Crispy churros tossed in cinnamon sugar, chocolate dipping sauce',
-    basePrice: 6.49,
+    basePriceKobo: 162200,
     imageUrl:
         'https://images.unsplash.com/photo-1624374055247-155a6734c8be?w=400',
     categories: [DishCategory.desserts],

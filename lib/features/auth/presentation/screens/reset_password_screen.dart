@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:foodie/core/theme/app_colors.dart';
 import 'package:foodie/core/theme/app_dimensions.dart';
 import 'package:foodie/core/widgets/app_button.dart';
 import 'package:foodie/core/widgets/app_snackbar.dart';
@@ -95,7 +96,7 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
     if (_passwordController.text.isEmpty) {
       return focused ? colors.primary : colors.outlineVariant;
     }
-    return _isPasswordValid ? Colors.green : colors.error;
+    return _isPasswordValid ? AppColors.success : colors.error;
   }
 
   Color _confirmPasswordBorderColor(ColorScheme colors,
@@ -103,12 +104,13 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
     if (_confirmPasswordController.text.isEmpty) {
       return focused ? colors.primary : colors.outlineVariant;
     }
-    return _isConfirmPasswordValid ? Colors.green : colors.error;
+    return _isConfirmPasswordValid ? AppColors.success : colors.error;
   }
 
   // ── Password rule row ──────────────────────────────────────────────────────
   Widget _buildPasswordRule(String label, bool passed) {
-    final color = passed ? Colors.green : Colors.grey;
+    final colors = Theme.of(context).colorScheme;
+    final color = passed ? AppColors.success : colors.onSurfaceVariant;
     return Row(
       children: [
         Icon(

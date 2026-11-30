@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:foodie/core/theme/app_colors.dart';
 import 'package:foodie/core/theme/app_dimensions.dart';
-import 'package:foodie/core/widgets/app_checkbox_tie.dart';
+import 'package:foodie/core/utils/money_formatter.dart';
+import 'package:foodie/shared/widgets/topping_checkbox_tile.dart';
 
 import 'package:foodie/core/widgets/app_radio_group.dart';
 
@@ -17,7 +18,8 @@ import 'package:foodie/core/widgets/quantity_selector.dart';
 
 class DishSuccess extends StatelessWidget {
   final Dish dish;
-  final double totalPrice;
+  /// Total price in kobo (base + customizations × quantity)
+  final int totalPrice;
   final bool isOrderable;
   final int quantity;
   final PortionSize? selectedSize;
@@ -55,8 +57,8 @@ class DishSuccess extends StatelessWidget {
       return RadioOption(
         value: size,
         title: size.displayName,
-        subtitle: size.extraCharge > 0
-            ? '+₦${size.extraCharge.toStringAsFixed(2)}'
+        subtitle: size.extraChargeKobo > 0
+            ? '+${MoneyFormatter.formatKobo(size.extraChargeKobo)}'
             : 'Included',
       );
     }).toList();
@@ -81,7 +83,7 @@ class DishSuccess extends StatelessWidget {
             child: NameAndDescriptionSection(
               dishName: dish.name,
               dishDescription: dish.description,
-              price: dish.basePrice,
+              priceKobo: dish.basePriceKobo,
             ),
           ),
         ),
@@ -128,34 +130,38 @@ class DishSuccess extends StatelessWidget {
                 const EdgeInsets.symmetric(horizontal: AppDimensions.spaceMD),
             child: Column(
               children: [
-                AppCheckboxTile(
+                ToppingCheckboxTile(
                   name: 'Extra Cheese',
-                  price: 2.00,
+                  priceKobo: 20000, // ₦200
                   isSelected:
                       selectedToppings.any((t) => t.name == 'Extra Cheese'),
                   onTap: () {
                     final topping = CustomizationOption(
-                        id: 't1', name: 'Extra Cheese', additionalPrice: 2.00);
+                        id: 't1',
+                        name: 'Extra Cheese',
+                        additionalPriceKobo: 20000);
                     onToppingToggled(topping);
                   },
                 ),
-                AppCheckboxTile(
+                ToppingCheckboxTile(
                   name: 'Bacon',
-                  price: 3.00,
+                  priceKobo: 30000, // ₦300
                   isSelected: selectedToppings.any((t) => t.name == 'Bacon'),
                   onTap: () {
                     final topping = CustomizationOption(
-                        id: 't2', name: 'Bacon', additionalPrice: 3.00);
+                        id: 't2', name: 'Bacon', additionalPriceKobo: 30000);
                     onToppingToggled(topping);
                   },
                 ),
-                AppCheckboxTile(
+                ToppingCheckboxTile(
                   name: 'Avocado',
-                  price: 2.50,
+                  priceKobo: 25000, // ₦250
                   isSelected: selectedToppings.any((t) => t.name == 'Avocado'),
                   onTap: () {
                     final topping = CustomizationOption(
-                        id: 't3', name: 'Avocado', additionalPrice: 2.50);
+                        id: 't3',
+                        name: 'Avocado',
+                        additionalPriceKobo: 25000);
                     onToppingToggled(topping);
                   },
                 ),
@@ -188,7 +194,7 @@ class DishSuccess extends StatelessWidget {
                   flex: 2,
                   child: AddToCartButton(
                     onPressed: onAddToCart,
-                    price: totalPrice,
+                    priceKobo: totalPrice,
                   ),
                 ),
               ],

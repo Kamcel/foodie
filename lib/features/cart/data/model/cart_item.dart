@@ -13,7 +13,7 @@ abstract class CartItem with _$CartItem {
     required String imageUrl,
     String? selectedSize,
     @Default([]) List<String> selectedToppings,
-    required double basePrice,
+    required int basePriceKobo,
     @Default(1) int quantity,
     String? note,
   }) = _CartItem;

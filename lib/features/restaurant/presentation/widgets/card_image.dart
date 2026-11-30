@@ -46,7 +46,7 @@ class CardImage extends StatelessWidget {
           if (!r.status.isOrderable)
             Container(
               height: height,
-              color: Colors.black.withValues(alpha: 0.45),
+              color: Theme.of(context).colorScheme.scrim.withValues(alpha: 0.45),
             ),
           Positioned(
               top: AppDimensions.spaceSM,

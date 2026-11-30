@@ -11,7 +11,7 @@ _RestaurantCustomizationOption _$RestaurantCustomizationOptionFromJson(
     _RestaurantCustomizationOption(
       id: json['id'] as String,
       name: json['name'] as String,
-      additionalPrice: (json['additionalPrice'] as num?)?.toDouble() ?? 0.0,
+      additionalPriceKobo: (json['additionalPriceKobo'] as num?)?.toInt() ?? 0,
       isDefault: json['isDefault'] as bool? ?? false,
       isAvailable: json['isAvailable'] as bool? ?? true,
       imageUrl: json['imageUrl'] as String?,
@@ -22,7 +22,7 @@ Map<String, dynamic> _$RestaurantCustomizationOptionToJson(
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
-      'additionalPrice': instance.additionalPrice,
+      'additionalPriceKobo': instance.additionalPriceKobo,
       'isDefault': instance.isDefault,
       'isAvailable': instance.isAvailable,
       'imageUrl': instance.imageUrl,

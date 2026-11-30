@@ -41,7 +41,7 @@ final class HomeNotifierProvider
   }
 }
 
-String _$homeNotifierHash() => r'fc71c450c586b8c3a3c1e272cf75e9d8ea089df2';
+String _$homeNotifierHash() => r'4a1d6fda43849bbbf33eaed55866932ee95d8039';
 
 abstract class _$HomeNotifier extends $Notifier<HomeState> {
   HomeState build();

@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:foodie/core/theme/app_dimensions.dart';
+import 'package:foodie/core/utils/money_formatter.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class DishTile extends StatelessWidget {
   final String imageUrl;
   final String dishName;
   final String description;
-  final double price;
+  /// Price in kobo
+  final int priceKobo;
   final VoidCallback onAdd;
   const DishTile(
       {super.key,
       required this.imageUrl,
       required this.dishName,
       required this.description,
-      required this.price,
+      required this.priceKobo,
       required this.onAdd});
 
   @override
@@ -54,7 +56,7 @@ class DishTile extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          '₦${price.toStringAsFixed(2)}',
+                          MoneyFormatter.formatKobo(priceKobo),
                           style: textTheme.bodyLarge
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),
@@ -62,9 +64,9 @@ class DishTile extends StatelessWidget {
                           onTap: onAdd,
                           child: CircleAvatar(
                             backgroundColor: colors.primary,
-                            foregroundColor: Colors.white,
+                            foregroundColor: colors.onPrimary,
                             radius: 20,
-                            child: Icon(
+                            child: const Icon(
                               Icons.add,
                             ),
                           ),

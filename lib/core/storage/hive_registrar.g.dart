@@ -239,7 +239,7 @@ class CartItemAdapter extends TypeAdapter<CartItem> {
       selectedSize: fields[4] as String?,
       selectedToppings:
           fields[5] == null ? [] : (fields[5] as List).cast<String>(),
-      basePrice: (fields[6] as num).toDouble(),
+      basePriceKobo: (fields[10] as num).toInt(),
       quantity: fields[7] == null ? 1 : (fields[7] as num).toInt(),
       note: fields[8] as String?,
     );
@@ -261,14 +261,14 @@ class CartItemAdapter extends TypeAdapter<CartItem> {
       ..write(obj.selectedSize)
       ..writeByte(5)
       ..write(obj.selectedToppings)
-      ..writeByte(6)
-      ..write(obj.basePrice)
       ..writeByte(7)
       ..write(obj.quantity)
       ..writeByte(8)
       ..write(obj.note)
       ..writeByte(9)
-      ..write(obj.description);
+      ..write(obj.description)
+      ..writeByte(10)
+      ..write(obj.basePriceKobo);
   }
 
   @override
@@ -548,8 +548,8 @@ class CartAdapter extends TypeAdapter<Cart> {
     return Cart(
       items: fields[0] == null ? [] : (fields[0] as List).cast<CartItem>(),
       promoCode: fields[1] as String?,
-      deliveryFee: fields[2] == null ? 0.0 : (fields[2] as num).toDouble(),
-      taxFee: fields[3] == null ? 0.0 : (fields[3] as num).toDouble(),
+      deliveryFeeKobo: fields[4] == null ? 0 : (fields[4] as num).toInt(),
+      taxFeeKobo: fields[5] == null ? 0 : (fields[5] as num).toInt(),
     );
   }
 
@@ -561,10 +561,10 @@ class CartAdapter extends TypeAdapter<Cart> {
       ..write(obj.items)
       ..writeByte(1)
       ..write(obj.promoCode)
-      ..writeByte(2)
-      ..write(obj.deliveryFee)
-      ..writeByte(3)
-      ..write(obj.taxFee);
+      ..writeByte(4)
+      ..write(obj.deliveryFeeKobo)
+      ..writeByte(5)
+      ..write(obj.taxFeeKobo);
   }
 
   @override
@@ -645,7 +645,7 @@ class OrderAdapter extends TypeAdapter<Order> {
       items: (fields[19] as List).cast<CartItem>(),
       status: fields[20] as OrderStatus,
       createdAt: fields[21] as DateTime,
-      totalAmount: (fields[22] as num).toDouble(),
+      totalKobo: (fields[27] as num).toInt(),
       deliveryAddress: fields[23] as String?,
       rating: (fields[24] as num?)?.toInt(),
       riderName: fields[25] as String?,
@@ -669,8 +669,6 @@ class OrderAdapter extends TypeAdapter<Order> {
       ..write(obj.status)
       ..writeByte(21)
       ..write(obj.createdAt)
-      ..writeByte(22)
-      ..write(obj.totalAmount)
       ..writeByte(23)
       ..write(obj.deliveryAddress)
       ..writeByte(24)
@@ -678,7 +676,9 @@ class OrderAdapter extends TypeAdapter<Order> {
       ..writeByte(25)
       ..write(obj.riderName)
       ..writeByte(26)
-      ..write(obj.estimatedDeliveryTime);
+      ..write(obj.estimatedDeliveryTime)
+      ..writeByte(27)
+      ..write(obj.totalKobo);
   }
 
   @override

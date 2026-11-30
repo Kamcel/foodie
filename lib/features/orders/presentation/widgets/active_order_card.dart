@@ -46,23 +46,23 @@ class ActiveOrderCard extends StatelessWidget {
                     children: [
                       Text(
                         order.restaurantName,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: colors.onSurface,
                           fontWeight: FontWeight.bold,
                           fontSize: 18,
                         ),
                       ),
                       Text(
                         '${order.itemCount} items • ${order.formattedTotal}',
-                        style: const TextStyle(
-                            color: Colors.white70, fontSize: 13),
+                        style: TextStyle(
+                            color: colors.onSurfaceVariant, fontSize: 13),
                       ),
                     ],
                   ),
                 ),
                 TextButton(
                   style: TextButton.styleFrom(
-                    backgroundColor: Colors.white24,
+                    backgroundColor: colors.primary,
                     shape: RoundedRectangleBorder(
                       borderRadius:
                           BorderRadius.circular(AppDimensions.radiusXL),
@@ -74,15 +74,16 @@ class ActiveOrderCard extends StatelessWidget {
                     context.push('/tracking-screen', extra: order);
                     onTrackTap();
                   },
-                  child: const Row(
+                  child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text('Track',
                           style: TextStyle(
-                              color: Colors.white,
+                              color: colors.onPrimary,
                               fontWeight: FontWeight.bold)),
-                      SizedBox(width: 4),
-                      Icon(Icons.arrow_forward, color: Colors.white, size: 14),
+                      const SizedBox(width: 4),
+                      Icon(Icons.arrow_forward,
+                          color: colors.onPrimary, size: 14),
                     ],
                   ),
                 ),
@@ -93,7 +94,7 @@ class ActiveOrderCard extends StatelessWidget {
               width: double.infinity,
               padding: const EdgeInsets.all(AppDimensions.spaceSM),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.15),
+                color: colors.surfaceContainerHighest,
                 borderRadius: BorderRadius.circular(AppDimensions.radiusMD),
               ),
               child: Row(
@@ -106,16 +107,16 @@ class ActiveOrderCard extends StatelessWidget {
                       children: [
                         Text(
                           'On the way • ETA ${order.estimatedDeliveryTime ?? "Calculating..."}', // 👈 DYNAMIC
-                          style: const TextStyle(
-                              color: Colors.white,
+                          style: TextStyle(
+                              color: colors.onSurface,
                               fontWeight: FontWeight.bold,
                               fontSize: 13),
                         ),
                         if (order.riderName != null)
                           Text(
                             '${order.riderName} is heading to you',
-                            style: const TextStyle(
-                                color: Colors.white70, fontSize: 11),
+                            style: TextStyle(
+                                color: colors.onSurfaceVariant, fontSize: 11),
                           ),
                       ],
                     ),

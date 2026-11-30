@@ -12,7 +12,7 @@ abstract class CustomizationOption with _$CustomizationOption {
   const factory CustomizationOption({
     required String id,
     required String name,
-    @Default(0.0) double additionalPrice,
+    @Default(0) int additionalPriceKobo,
     @Default(false) bool isDefault,
     @Default(true) bool isAvailable,
     String? imageUrl,
@@ -64,9 +64,9 @@ abstract class Dish with _$Dish {
     required String restaurantId,
     required String name,
     required String description,
-    required double basePrice,
+    required int basePriceKobo,
     required String imageUrl,
-    double? originalPrice,
+    int? originalPriceKobo,
     @Default([]) List<String> images,
     String? videoUrl,
 
@@ -109,23 +109,24 @@ abstract class Dish with _$Dish {
       isAvailable && !isSoldOut && status.isOrderable && isActive;
 
   // Does it have a discount?
-  bool get hasDiscount => originalPrice != null && originalPrice! > basePrice;
+  bool get hasDiscount =>
+      originalPriceKobo != null && originalPriceKobo! > basePriceKobo;
 
   // Discount percentage
   double? get discountPercentage {
     if (!hasDiscount) return null;
-    return ((originalPrice! - basePrice) / originalPrice! * 100);
+    return ((originalPriceKobo! - basePriceKobo) / originalPriceKobo! * 100);
   }
 
   // Has required customizations the user must fill?
   bool get hasRequiredCustomizations => customizations.any((c) => c.isRequired);
 
   // Price display — shows original price if discounted
-  String get priceDisplay => '₦${basePrice.toStringAsFixed(0)}';
+  String get priceDisplay => '₦${(basePriceKobo / 100).toStringAsFixed(0)}';
 
   String? get originalPriceDisplay =>
-      hasDiscount ? '₦${originalPrice!.toStringAsFixed(0)}' : null;
+      hasDiscount ? '₦${(originalPriceKobo! / 100).toStringAsFixed(0)}' : null;
 
   // Is it free?
-  bool get isFree => basePrice == 0.0;
+  bool get isFree => basePriceKobo == 0;
 }

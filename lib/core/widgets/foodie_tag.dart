@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:foodie/core/theme/app_colors.dart';
 import 'package:foodie/features/restaurant/data/restaurant_enum.dart';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -93,8 +94,8 @@ class FoodieTag extends StatelessWidget {
   /// Returns white or dark text depending on background luminance.
   Color _contrastColor(Color bg) =>
       ThemeData.estimateBrightnessForColor(bg) == Brightness.dark
-          ? Colors.white
-          : const Color(0xFF1F1209);
+          ? AppColors.onPrimary
+          : AppColors.onPrimaryContainer;
 
   // ── Build ──────────────────────────────────────────────────────────────────
 

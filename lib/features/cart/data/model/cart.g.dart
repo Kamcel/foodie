@@ -12,13 +12,13 @@ _Cart _$CartFromJson(Map<String, dynamic> json) => _Cart(
               .toList() ??
           const [],
       promoCode: json['promoCode'] as String?,
-      deliveryFee: (json['deliveryFee'] as num?)?.toDouble() ?? 0.0,
-      taxFee: (json['taxFee'] as num?)?.toDouble() ?? 0.0,
+      deliveryFeeKobo: (json['deliveryFeeKobo'] as num?)?.toInt() ?? 0,
+      taxFeeKobo: (json['taxFeeKobo'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$CartToJson(_Cart instance) => <String, dynamic>{
       'items': instance.items,
       'promoCode': instance.promoCode,
-      'deliveryFee': instance.deliveryFee,
-      'taxFee': instance.taxFee,
+      'deliveryFeeKobo': instance.deliveryFeeKobo,
+      'taxFeeKobo': instance.taxFeeKobo,
     };

@@ -18,8 +18,8 @@ mixin _$RestaurantMenuItem {
   String get id;
   String get name;
   String get description;
-  double get basePrice;
-  double? get originalPrice;
+  int get basePriceKobo;
+  int? get originalPriceKobo;
   List<String> get images;
   MenuItemStatus get status;
   List<RestaurantDietaryPreference> get dietaryTags;
@@ -51,10 +51,10 @@ mixin _$RestaurantMenuItem {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.description, description) ||
                 other.description == description) &&
-            (identical(other.basePrice, basePrice) ||
-                other.basePrice == basePrice) &&
-            (identical(other.originalPrice, originalPrice) ||
-                other.originalPrice == originalPrice) &&
+            (identical(other.basePriceKobo, basePriceKobo) ||
+                other.basePriceKobo == basePriceKobo) &&
+            (identical(other.originalPriceKobo, originalPriceKobo) ||
+                other.originalPriceKobo == originalPriceKobo) &&
             const DeepCollectionEquality().equals(other.images, images) &&
             (identical(other.status, status) || other.status == status) &&
             const DeepCollectionEquality()
@@ -80,8 +80,8 @@ mixin _$RestaurantMenuItem {
       id,
       name,
       description,
-      basePrice,
-      originalPrice,
+      basePriceKobo,
+      originalPriceKobo,
       const DeepCollectionEquality().hash(images),
       status,
       const DeepCollectionEquality().hash(dietaryTags),
@@ -95,7 +95,7 @@ mixin _$RestaurantMenuItem {
 
   @override
   String toString() {
-    return 'RestaurantMenuItem(id: $id, name: $name, description: $description, basePrice: $basePrice, originalPrice: $originalPrice, images: $images, status: $status, dietaryTags: $dietaryTags, allergens: $allergens, calories: $calories, nutritionFacts: $nutritionFacts, customizations: $customizations, prepTimeMinutes: $prepTimeMinutes, isPopular: $isPopular, isNew: $isNew)';
+    return 'RestaurantMenuItem(id: $id, name: $name, description: $description, basePriceKobo: $basePriceKobo, originalPriceKobo: $originalPriceKobo, images: $images, status: $status, dietaryTags: $dietaryTags, allergens: $allergens, calories: $calories, nutritionFacts: $nutritionFacts, customizations: $customizations, prepTimeMinutes: $prepTimeMinutes, isPopular: $isPopular, isNew: $isNew)';
   }
 }
 
@@ -109,8 +109,8 @@ abstract mixin class $RestaurantMenuItemCopyWith<$Res> {
       {String id,
       String name,
       String description,
-      double basePrice,
-      double? originalPrice,
+      int basePriceKobo,
+      int? originalPriceKobo,
       List<String> images,
       MenuItemStatus status,
       List<RestaurantDietaryPreference> dietaryTags,
@@ -139,8 +139,8 @@ class _$RestaurantMenuItemCopyWithImpl<$Res>
     Object? id = null,
     Object? name = null,
     Object? description = null,
-    Object? basePrice = null,
-    Object? originalPrice = freezed,
+    Object? basePriceKobo = null,
+    Object? originalPriceKobo = freezed,
     Object? images = null,
     Object? status = null,
     Object? dietaryTags = null,
@@ -165,14 +165,14 @@ class _$RestaurantMenuItemCopyWithImpl<$Res>
           ? _self.description
           : description // ignore: cast_nullable_to_non_nullable
               as String,
-      basePrice: null == basePrice
-          ? _self.basePrice
-          : basePrice // ignore: cast_nullable_to_non_nullable
-              as double,
-      originalPrice: freezed == originalPrice
-          ? _self.originalPrice
-          : originalPrice // ignore: cast_nullable_to_non_nullable
-              as double?,
+      basePriceKobo: null == basePriceKobo
+          ? _self.basePriceKobo
+          : basePriceKobo // ignore: cast_nullable_to_non_nullable
+              as int,
+      originalPriceKobo: freezed == originalPriceKobo
+          ? _self.originalPriceKobo
+          : originalPriceKobo // ignore: cast_nullable_to_non_nullable
+              as int?,
       images: null == images
           ? _self.images
           : images // ignore: cast_nullable_to_non_nullable
@@ -314,8 +314,8 @@ extension RestaurantMenuItemPatterns on RestaurantMenuItem {
             String id,
             String name,
             String description,
-            double basePrice,
-            double? originalPrice,
+            int basePriceKobo,
+            int? originalPriceKobo,
             List<String> images,
             MenuItemStatus status,
             List<RestaurantDietaryPreference> dietaryTags,
@@ -336,8 +336,8 @@ extension RestaurantMenuItemPatterns on RestaurantMenuItem {
             _that.id,
             _that.name,
             _that.description,
-            _that.basePrice,
-            _that.originalPrice,
+            _that.basePriceKobo,
+            _that.originalPriceKobo,
             _that.images,
             _that.status,
             _that.dietaryTags,
@@ -372,8 +372,8 @@ extension RestaurantMenuItemPatterns on RestaurantMenuItem {
             String id,
             String name,
             String description,
-            double basePrice,
-            double? originalPrice,
+            int basePriceKobo,
+            int? originalPriceKobo,
             List<String> images,
             MenuItemStatus status,
             List<RestaurantDietaryPreference> dietaryTags,
@@ -393,8 +393,8 @@ extension RestaurantMenuItemPatterns on RestaurantMenuItem {
             _that.id,
             _that.name,
             _that.description,
-            _that.basePrice,
-            _that.originalPrice,
+            _that.basePriceKobo,
+            _that.originalPriceKobo,
             _that.images,
             _that.status,
             _that.dietaryTags,
@@ -428,8 +428,8 @@ extension RestaurantMenuItemPatterns on RestaurantMenuItem {
             String id,
             String name,
             String description,
-            double basePrice,
-            double? originalPrice,
+            int basePriceKobo,
+            int? originalPriceKobo,
             List<String> images,
             MenuItemStatus status,
             List<RestaurantDietaryPreference> dietaryTags,
@@ -449,8 +449,8 @@ extension RestaurantMenuItemPatterns on RestaurantMenuItem {
             _that.id,
             _that.name,
             _that.description,
-            _that.basePrice,
-            _that.originalPrice,
+            _that.basePriceKobo,
+            _that.originalPriceKobo,
             _that.images,
             _that.status,
             _that.dietaryTags,
@@ -474,8 +474,8 @@ class _RestaurantMenuItem extends RestaurantMenuItem {
       {required this.id,
       required this.name,
       required this.description,
-      required this.basePrice,
-      this.originalPrice,
+      required this.basePriceKobo,
+      this.originalPriceKobo,
       final List<String> images = const [],
       this.status = MenuItemStatus.available,
       final List<RestaurantDietaryPreference> dietaryTags = const [],
@@ -503,9 +503,9 @@ class _RestaurantMenuItem extends RestaurantMenuItem {
   @override
   final String description;
   @override
-  final double basePrice;
+  final int basePriceKobo;
   @override
-  final double? originalPrice;
+  final int? originalPriceKobo;
   final List<String> _images;
   @override
   @JsonKey()
@@ -591,10 +591,10 @@ class _RestaurantMenuItem extends RestaurantMenuItem {
             (identical(other.name, name) || other.name == name) &&
             (identical(other.description, description) ||
                 other.description == description) &&
-            (identical(other.basePrice, basePrice) ||
-                other.basePrice == basePrice) &&
-            (identical(other.originalPrice, originalPrice) ||
-                other.originalPrice == originalPrice) &&
+            (identical(other.basePriceKobo, basePriceKobo) ||
+                other.basePriceKobo == basePriceKobo) &&
+            (identical(other.originalPriceKobo, originalPriceKobo) ||
+                other.originalPriceKobo == originalPriceKobo) &&
             const DeepCollectionEquality().equals(other._images, _images) &&
             (identical(other.status, status) || other.status == status) &&
             const DeepCollectionEquality()
@@ -621,8 +621,8 @@ class _RestaurantMenuItem extends RestaurantMenuItem {
       id,
       name,
       description,
-      basePrice,
-      originalPrice,
+      basePriceKobo,
+      originalPriceKobo,
       const DeepCollectionEquality().hash(_images),
       status,
       const DeepCollectionEquality().hash(_dietaryTags),
@@ -636,7 +636,7 @@ class _RestaurantMenuItem extends RestaurantMenuItem {
 
   @override
   String toString() {
-    return 'RestaurantMenuItem(id: $id, name: $name, description: $description, basePrice: $basePrice, originalPrice: $originalPrice, images: $images, status: $status, dietaryTags: $dietaryTags, allergens: $allergens, calories: $calories, nutritionFacts: $nutritionFacts, customizations: $customizations, prepTimeMinutes: $prepTimeMinutes, isPopular: $isPopular, isNew: $isNew)';
+    return 'RestaurantMenuItem(id: $id, name: $name, description: $description, basePriceKobo: $basePriceKobo, originalPriceKobo: $originalPriceKobo, images: $images, status: $status, dietaryTags: $dietaryTags, allergens: $allergens, calories: $calories, nutritionFacts: $nutritionFacts, customizations: $customizations, prepTimeMinutes: $prepTimeMinutes, isPopular: $isPopular, isNew: $isNew)';
   }
 }
 
@@ -652,8 +652,8 @@ abstract mixin class _$RestaurantMenuItemCopyWith<$Res>
       {String id,
       String name,
       String description,
-      double basePrice,
-      double? originalPrice,
+      int basePriceKobo,
+      int? originalPriceKobo,
       List<String> images,
       MenuItemStatus status,
       List<RestaurantDietaryPreference> dietaryTags,
@@ -682,8 +682,8 @@ class __$RestaurantMenuItemCopyWithImpl<$Res>
     Object? id = null,
     Object? name = null,
     Object? description = null,
-    Object? basePrice = null,
-    Object? originalPrice = freezed,
+    Object? basePriceKobo = null,
+    Object? originalPriceKobo = freezed,
     Object? images = null,
     Object? status = null,
     Object? dietaryTags = null,
@@ -708,14 +708,14 @@ class __$RestaurantMenuItemCopyWithImpl<$Res>
           ? _self.description
           : description // ignore: cast_nullable_to_non_nullable
               as String,
-      basePrice: null == basePrice
-          ? _self.basePrice
-          : basePrice // ignore: cast_nullable_to_non_nullable
-              as double,
-      originalPrice: freezed == originalPrice
-          ? _self.originalPrice
-          : originalPrice // ignore: cast_nullable_to_non_nullable
-              as double?,
+      basePriceKobo: null == basePriceKobo
+          ? _self.basePriceKobo
+          : basePriceKobo // ignore: cast_nullable_to_non_nullable
+              as int,
+      originalPriceKobo: freezed == originalPriceKobo
+          ? _self.originalPriceKobo
+          : originalPriceKobo // ignore: cast_nullable_to_non_nullable
+              as int?,
       images: null == images
           ? _self._images
           : images // ignore: cast_nullable_to_non_nullable

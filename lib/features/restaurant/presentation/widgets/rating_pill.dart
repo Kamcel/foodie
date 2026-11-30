@@ -24,9 +24,9 @@ class RatingPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
+          const Icon(
             Icons.star,
-            color: Colors.amber,
+            color: AppColors.warningDark,
             size: 12,
           ),
           SizedBox(

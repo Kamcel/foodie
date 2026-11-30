@@ -20,7 +20,7 @@ mixin _$RestaurantPromotion {
   String get description;
   PromotionType get type;
   double? get discountValue;
-  double? get minimumOrderAmount;
+  int? get minimumOrderKobo;
   String? get promoCode;
   DateTime get validFrom;
   DateTime get validUntil;
@@ -51,8 +51,8 @@ mixin _$RestaurantPromotion {
             (identical(other.type, type) || other.type == type) &&
             (identical(other.discountValue, discountValue) ||
                 other.discountValue == discountValue) &&
-            (identical(other.minimumOrderAmount, minimumOrderAmount) ||
-                other.minimumOrderAmount == minimumOrderAmount) &&
+            (identical(other.minimumOrderKobo, minimumOrderKobo) ||
+                other.minimumOrderKobo == minimumOrderKobo) &&
             (identical(other.promoCode, promoCode) ||
                 other.promoCode == promoCode) &&
             (identical(other.validFrom, validFrom) ||
@@ -76,7 +76,7 @@ mixin _$RestaurantPromotion {
       description,
       type,
       discountValue,
-      minimumOrderAmount,
+      minimumOrderKobo,
       promoCode,
       validFrom,
       validUntil,
@@ -86,7 +86,7 @@ mixin _$RestaurantPromotion {
 
   @override
   String toString() {
-    return 'RestaurantPromotion(id: $id, title: $title, description: $description, type: $type, discountValue: $discountValue, minimumOrderAmount: $minimumOrderAmount, promoCode: $promoCode, validFrom: $validFrom, validUntil: $validUntil, isAutoApplied: $isAutoApplied, applicableItemIds: $applicableItemIds, excludedItemIds: $excludedItemIds)';
+    return 'RestaurantPromotion(id: $id, title: $title, description: $description, type: $type, discountValue: $discountValue, minimumOrderKobo: $minimumOrderKobo, promoCode: $promoCode, validFrom: $validFrom, validUntil: $validUntil, isAutoApplied: $isAutoApplied, applicableItemIds: $applicableItemIds, excludedItemIds: $excludedItemIds)';
   }
 }
 
@@ -102,7 +102,7 @@ abstract mixin class $RestaurantPromotionCopyWith<$Res> {
       String description,
       PromotionType type,
       double? discountValue,
-      double? minimumOrderAmount,
+      int? minimumOrderKobo,
       String? promoCode,
       DateTime validFrom,
       DateTime validUntil,
@@ -129,7 +129,7 @@ class _$RestaurantPromotionCopyWithImpl<$Res>
     Object? description = null,
     Object? type = null,
     Object? discountValue = freezed,
-    Object? minimumOrderAmount = freezed,
+    Object? minimumOrderKobo = freezed,
     Object? promoCode = freezed,
     Object? validFrom = null,
     Object? validUntil = null,
@@ -158,10 +158,10 @@ class _$RestaurantPromotionCopyWithImpl<$Res>
           ? _self.discountValue
           : discountValue // ignore: cast_nullable_to_non_nullable
               as double?,
-      minimumOrderAmount: freezed == minimumOrderAmount
-          ? _self.minimumOrderAmount
-          : minimumOrderAmount // ignore: cast_nullable_to_non_nullable
-              as double?,
+      minimumOrderKobo: freezed == minimumOrderKobo
+          ? _self.minimumOrderKobo
+          : minimumOrderKobo // ignore: cast_nullable_to_non_nullable
+              as int?,
       promoCode: freezed == promoCode
           ? _self.promoCode
           : promoCode // ignore: cast_nullable_to_non_nullable
@@ -289,7 +289,7 @@ extension RestaurantPromotionPatterns on RestaurantPromotion {
             String description,
             PromotionType type,
             double? discountValue,
-            double? minimumOrderAmount,
+            int? minimumOrderKobo,
             String? promoCode,
             DateTime validFrom,
             DateTime validUntil,
@@ -308,7 +308,7 @@ extension RestaurantPromotionPatterns on RestaurantPromotion {
             _that.description,
             _that.type,
             _that.discountValue,
-            _that.minimumOrderAmount,
+            _that.minimumOrderKobo,
             _that.promoCode,
             _that.validFrom,
             _that.validUntil,
@@ -341,7 +341,7 @@ extension RestaurantPromotionPatterns on RestaurantPromotion {
             String description,
             PromotionType type,
             double? discountValue,
-            double? minimumOrderAmount,
+            int? minimumOrderKobo,
             String? promoCode,
             DateTime validFrom,
             DateTime validUntil,
@@ -359,7 +359,7 @@ extension RestaurantPromotionPatterns on RestaurantPromotion {
             _that.description,
             _that.type,
             _that.discountValue,
-            _that.minimumOrderAmount,
+            _that.minimumOrderKobo,
             _that.promoCode,
             _that.validFrom,
             _that.validUntil,
@@ -391,7 +391,7 @@ extension RestaurantPromotionPatterns on RestaurantPromotion {
             String description,
             PromotionType type,
             double? discountValue,
-            double? minimumOrderAmount,
+            int? minimumOrderKobo,
             String? promoCode,
             DateTime validFrom,
             DateTime validUntil,
@@ -409,7 +409,7 @@ extension RestaurantPromotionPatterns on RestaurantPromotion {
             _that.description,
             _that.type,
             _that.discountValue,
-            _that.minimumOrderAmount,
+            _that.minimumOrderKobo,
             _that.promoCode,
             _that.validFrom,
             _that.validUntil,
@@ -431,7 +431,7 @@ class _RestaurantPromotion extends RestaurantPromotion {
       required this.description,
       required this.type,
       this.discountValue,
-      this.minimumOrderAmount,
+      this.minimumOrderKobo,
       this.promoCode,
       required this.validFrom,
       required this.validUntil,
@@ -456,7 +456,7 @@ class _RestaurantPromotion extends RestaurantPromotion {
   @override
   final double? discountValue;
   @override
-  final double? minimumOrderAmount;
+  final int? minimumOrderKobo;
   @override
   final String? promoCode;
   @override
@@ -513,8 +513,8 @@ class _RestaurantPromotion extends RestaurantPromotion {
             (identical(other.type, type) || other.type == type) &&
             (identical(other.discountValue, discountValue) ||
                 other.discountValue == discountValue) &&
-            (identical(other.minimumOrderAmount, minimumOrderAmount) ||
-                other.minimumOrderAmount == minimumOrderAmount) &&
+            (identical(other.minimumOrderKobo, minimumOrderKobo) ||
+                other.minimumOrderKobo == minimumOrderKobo) &&
             (identical(other.promoCode, promoCode) ||
                 other.promoCode == promoCode) &&
             (identical(other.validFrom, validFrom) ||
@@ -538,7 +538,7 @@ class _RestaurantPromotion extends RestaurantPromotion {
       description,
       type,
       discountValue,
-      minimumOrderAmount,
+      minimumOrderKobo,
       promoCode,
       validFrom,
       validUntil,
@@ -548,7 +548,7 @@ class _RestaurantPromotion extends RestaurantPromotion {
 
   @override
   String toString() {
-    return 'RestaurantPromotion(id: $id, title: $title, description: $description, type: $type, discountValue: $discountValue, minimumOrderAmount: $minimumOrderAmount, promoCode: $promoCode, validFrom: $validFrom, validUntil: $validUntil, isAutoApplied: $isAutoApplied, applicableItemIds: $applicableItemIds, excludedItemIds: $excludedItemIds)';
+    return 'RestaurantPromotion(id: $id, title: $title, description: $description, type: $type, discountValue: $discountValue, minimumOrderKobo: $minimumOrderKobo, promoCode: $promoCode, validFrom: $validFrom, validUntil: $validUntil, isAutoApplied: $isAutoApplied, applicableItemIds: $applicableItemIds, excludedItemIds: $excludedItemIds)';
   }
 }
 
@@ -566,7 +566,7 @@ abstract mixin class _$RestaurantPromotionCopyWith<$Res>
       String description,
       PromotionType type,
       double? discountValue,
-      double? minimumOrderAmount,
+      int? minimumOrderKobo,
       String? promoCode,
       DateTime validFrom,
       DateTime validUntil,
@@ -593,7 +593,7 @@ class __$RestaurantPromotionCopyWithImpl<$Res>
     Object? description = null,
     Object? type = null,
     Object? discountValue = freezed,
-    Object? minimumOrderAmount = freezed,
+    Object? minimumOrderKobo = freezed,
     Object? promoCode = freezed,
     Object? validFrom = null,
     Object? validUntil = null,
@@ -622,10 +622,10 @@ class __$RestaurantPromotionCopyWithImpl<$Res>
           ? _self.discountValue
           : discountValue // ignore: cast_nullable_to_non_nullable
               as double?,
-      minimumOrderAmount: freezed == minimumOrderAmount
-          ? _self.minimumOrderAmount
-          : minimumOrderAmount // ignore: cast_nullable_to_non_nullable
-              as double?,
+      minimumOrderKobo: freezed == minimumOrderKobo
+          ? _self.minimumOrderKobo
+          : minimumOrderKobo // ignore: cast_nullable_to_non_nullable
+              as int?,
       promoCode: freezed == promoCode
           ? _self.promoCode
           : promoCode // ignore: cast_nullable_to_non_nullable

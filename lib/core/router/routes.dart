@@ -14,7 +14,6 @@ class Routes {
   static const String welcome = '/welcome';
   static const String otp = '/otp';
   static const String practice = '/practice';
-  static const String upcoming = '/upcoming';
   static const String otpVerify = '/otp-verify';
 
   //Main App (with bottom nav)

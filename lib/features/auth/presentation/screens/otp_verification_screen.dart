@@ -129,9 +129,9 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
       case OtpFlow.forgotPassword:
         context.pushNamed('reset-password');
       case OtpFlow.register:
-        context.pushNamed('upcoming'); // placeholder until profile setup exists
+        context.pushNamed('profile-setup'); // redirect to profile setup
       case OtpFlow.phoneVerification:
-        context.pushNamed('upcoming');
+        context.goNamed('home');
     }
   }
 
@@ -153,7 +153,7 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
             case OtpFlow.register:
               context.pop(true);
             case OtpFlow.phoneVerification:
-              context.pushNamed('upcoming');
+              context.goNamed('home');
           }
         },
       );

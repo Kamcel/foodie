@@ -39,10 +39,10 @@ mixin _$Restaurant {
   bool get isTemporarilyClosed;
   DateTime? get nextOpeningTime;
   DateTime? get nextClosingTime; // ========== DELIVERY ==========
-  double get deliveryFee;
+  int get deliveryFeeKobo;
   double get deliveryTimeMin;
   double get deliveryTimeMax;
-  double? get minimumOrderAmount; //required String estimatedDeliveryTime,
+  int? get minimumOrderKobo; //required String estimatedDeliveryTime,
   bool get offersDelivery;
   bool get offersPickup;
   bool get offersCatering;
@@ -122,14 +122,14 @@ mixin _$Restaurant {
                 other.nextOpeningTime == nextOpeningTime) &&
             (identical(other.nextClosingTime, nextClosingTime) ||
                 other.nextClosingTime == nextClosingTime) &&
-            (identical(other.deliveryFee, deliveryFee) ||
-                other.deliveryFee == deliveryFee) &&
+            (identical(other.deliveryFeeKobo, deliveryFeeKobo) ||
+                other.deliveryFeeKobo == deliveryFeeKobo) &&
             (identical(other.deliveryTimeMin, deliveryTimeMin) ||
                 other.deliveryTimeMin == deliveryTimeMin) &&
             (identical(other.deliveryTimeMax, deliveryTimeMax) ||
                 other.deliveryTimeMax == deliveryTimeMax) &&
-            (identical(other.minimumOrderAmount, minimumOrderAmount) ||
-                other.minimumOrderAmount == minimumOrderAmount) &&
+            (identical(other.minimumOrderKobo, minimumOrderKobo) ||
+                other.minimumOrderKobo == minimumOrderKobo) &&
             (identical(other.offersDelivery, offersDelivery) ||
                 other.offersDelivery == offersDelivery) &&
             (identical(other.offersPickup, offersPickup) ||
@@ -205,10 +205,10 @@ mixin _$Restaurant {
         isTemporarilyClosed,
         nextOpeningTime,
         nextClosingTime,
-        deliveryFee,
+        deliveryFeeKobo,
         deliveryTimeMin,
         deliveryTimeMax,
-        minimumOrderAmount,
+        minimumOrderKobo,
         offersDelivery,
         offersPickup,
         offersCatering,
@@ -239,7 +239,7 @@ mixin _$Restaurant {
 
   @override
   String toString() {
-    return 'Restaurant(id: $id, name: $name, slug: $slug, description: $description, imageUrl: $imageUrl, tagline: $tagline, logoUrl: $logoUrl, coverImages: $coverImages, cuisines: $cuisines, categories: $categories, priceRange: $priceRange, tags: $tags, status: $status, tier: $tier, address: $address, latitude: $latitude, longitude: $longitude, deliveryRadiusKm: $deliveryRadiusKm, openingHours: $openingHours, isOpenNow: $isOpenNow, isTemporarilyClosed: $isTemporarilyClosed, nextOpeningTime: $nextOpeningTime, nextClosingTime: $nextClosingTime, deliveryFee: $deliveryFee, deliveryTimeMin: $deliveryTimeMin, deliveryTimeMax: $deliveryTimeMax, minimumOrderAmount: $minimumOrderAmount, offersDelivery: $offersDelivery, offersPickup: $offersPickup, offersCatering: $offersCatering, orderTypes: $orderTypes, rating: $rating, reviewCount: $reviewCount, foodRating: $foodRating, deliveryRating: $deliveryRating, packagingRating: $packagingRating, dietaryOptions: $dietaryOptions, amenities: $amenities, acceptsCustomRequests: $acceptsCustomRequests, hasAlcohol: $hasAlcohol, isChain: $isChain, isSponsored: $isSponsored, acceptedPaymentMethods: $acceptedPaymentMethods, activePromotions: $activePromotions, menuCategories: $menuCategories, popularItemIds: $popularItemIds, phoneNumber: $phoneNumber, websiteUrl: $websiteUrl, email: $email, createdAt: $createdAt, updatedAt: $updatedAt, ownerId: $ownerId, reviews: $reviews)';
+    return 'Restaurant(id: $id, name: $name, slug: $slug, description: $description, imageUrl: $imageUrl, tagline: $tagline, logoUrl: $logoUrl, coverImages: $coverImages, cuisines: $cuisines, categories: $categories, priceRange: $priceRange, tags: $tags, status: $status, tier: $tier, address: $address, latitude: $latitude, longitude: $longitude, deliveryRadiusKm: $deliveryRadiusKm, openingHours: $openingHours, isOpenNow: $isOpenNow, isTemporarilyClosed: $isTemporarilyClosed, nextOpeningTime: $nextOpeningTime, nextClosingTime: $nextClosingTime, deliveryFeeKobo: $deliveryFeeKobo, deliveryTimeMin: $deliveryTimeMin, deliveryTimeMax: $deliveryTimeMax, minimumOrderKobo: $minimumOrderKobo, offersDelivery: $offersDelivery, offersPickup: $offersPickup, offersCatering: $offersCatering, orderTypes: $orderTypes, rating: $rating, reviewCount: $reviewCount, foodRating: $foodRating, deliveryRating: $deliveryRating, packagingRating: $packagingRating, dietaryOptions: $dietaryOptions, amenities: $amenities, acceptsCustomRequests: $acceptsCustomRequests, hasAlcohol: $hasAlcohol, isChain: $isChain, isSponsored: $isSponsored, acceptedPaymentMethods: $acceptedPaymentMethods, activePromotions: $activePromotions, menuCategories: $menuCategories, popularItemIds: $popularItemIds, phoneNumber: $phoneNumber, websiteUrl: $websiteUrl, email: $email, createdAt: $createdAt, updatedAt: $updatedAt, ownerId: $ownerId, reviews: $reviews)';
   }
 }
 
@@ -273,10 +273,10 @@ abstract mixin class $RestaurantCopyWith<$Res> {
       bool isTemporarilyClosed,
       DateTime? nextOpeningTime,
       DateTime? nextClosingTime,
-      double deliveryFee,
+      int deliveryFeeKobo,
       double deliveryTimeMin,
       double deliveryTimeMax,
-      double? minimumOrderAmount,
+      int? minimumOrderKobo,
       bool offersDelivery,
       bool offersPickup,
       bool offersCatering,
@@ -342,10 +342,10 @@ class _$RestaurantCopyWithImpl<$Res> implements $RestaurantCopyWith<$Res> {
     Object? isTemporarilyClosed = null,
     Object? nextOpeningTime = freezed,
     Object? nextClosingTime = freezed,
-    Object? deliveryFee = null,
+    Object? deliveryFeeKobo = null,
     Object? deliveryTimeMin = null,
     Object? deliveryTimeMax = null,
-    Object? minimumOrderAmount = freezed,
+    Object? minimumOrderKobo = freezed,
     Object? offersDelivery = null,
     Object? offersPickup = null,
     Object? offersCatering = null,
@@ -466,10 +466,10 @@ class _$RestaurantCopyWithImpl<$Res> implements $RestaurantCopyWith<$Res> {
           ? _self.nextClosingTime
           : nextClosingTime // ignore: cast_nullable_to_non_nullable
               as DateTime?,
-      deliveryFee: null == deliveryFee
-          ? _self.deliveryFee
-          : deliveryFee // ignore: cast_nullable_to_non_nullable
-              as double,
+      deliveryFeeKobo: null == deliveryFeeKobo
+          ? _self.deliveryFeeKobo
+          : deliveryFeeKobo // ignore: cast_nullable_to_non_nullable
+              as int,
       deliveryTimeMin: null == deliveryTimeMin
           ? _self.deliveryTimeMin
           : deliveryTimeMin // ignore: cast_nullable_to_non_nullable
@@ -478,10 +478,10 @@ class _$RestaurantCopyWithImpl<$Res> implements $RestaurantCopyWith<$Res> {
           ? _self.deliveryTimeMax
           : deliveryTimeMax // ignore: cast_nullable_to_non_nullable
               as double,
-      minimumOrderAmount: freezed == minimumOrderAmount
-          ? _self.minimumOrderAmount
-          : minimumOrderAmount // ignore: cast_nullable_to_non_nullable
-              as double?,
+      minimumOrderKobo: freezed == minimumOrderKobo
+          ? _self.minimumOrderKobo
+          : minimumOrderKobo // ignore: cast_nullable_to_non_nullable
+              as int?,
       offersDelivery: null == offersDelivery
           ? _self.offersDelivery
           : offersDelivery // ignore: cast_nullable_to_non_nullable
@@ -717,10 +717,10 @@ extension RestaurantPatterns on Restaurant {
             bool isTemporarilyClosed,
             DateTime? nextOpeningTime,
             DateTime? nextClosingTime,
-            double deliveryFee,
+            int deliveryFeeKobo,
             double deliveryTimeMin,
             double deliveryTimeMax,
-            double? minimumOrderAmount,
+            int? minimumOrderKobo,
             bool offersDelivery,
             bool offersPickup,
             bool offersCatering,
@@ -777,10 +777,10 @@ extension RestaurantPatterns on Restaurant {
             _that.isTemporarilyClosed,
             _that.nextOpeningTime,
             _that.nextClosingTime,
-            _that.deliveryFee,
+            _that.deliveryFeeKobo,
             _that.deliveryTimeMin,
             _that.deliveryTimeMax,
-            _that.minimumOrderAmount,
+            _that.minimumOrderKobo,
             _that.offersDelivery,
             _that.offersPickup,
             _that.offersCatering,
@@ -851,10 +851,10 @@ extension RestaurantPatterns on Restaurant {
             bool isTemporarilyClosed,
             DateTime? nextOpeningTime,
             DateTime? nextClosingTime,
-            double deliveryFee,
+            int deliveryFeeKobo,
             double deliveryTimeMin,
             double deliveryTimeMax,
-            double? minimumOrderAmount,
+            int? minimumOrderKobo,
             bool offersDelivery,
             bool offersPickup,
             bool offersCatering,
@@ -910,10 +910,10 @@ extension RestaurantPatterns on Restaurant {
             _that.isTemporarilyClosed,
             _that.nextOpeningTime,
             _that.nextClosingTime,
-            _that.deliveryFee,
+            _that.deliveryFeeKobo,
             _that.deliveryTimeMin,
             _that.deliveryTimeMax,
-            _that.minimumOrderAmount,
+            _that.minimumOrderKobo,
             _that.offersDelivery,
             _that.offersPickup,
             _that.offersCatering,
@@ -983,10 +983,10 @@ extension RestaurantPatterns on Restaurant {
             bool isTemporarilyClosed,
             DateTime? nextOpeningTime,
             DateTime? nextClosingTime,
-            double deliveryFee,
+            int deliveryFeeKobo,
             double deliveryTimeMin,
             double deliveryTimeMax,
-            double? minimumOrderAmount,
+            int? minimumOrderKobo,
             bool offersDelivery,
             bool offersPickup,
             bool offersCatering,
@@ -1042,10 +1042,10 @@ extension RestaurantPatterns on Restaurant {
             _that.isTemporarilyClosed,
             _that.nextOpeningTime,
             _that.nextClosingTime,
-            _that.deliveryFee,
+            _that.deliveryFeeKobo,
             _that.deliveryTimeMin,
             _that.deliveryTimeMax,
-            _that.minimumOrderAmount,
+            _that.minimumOrderKobo,
             _that.offersDelivery,
             _that.offersPickup,
             _that.offersCatering,
@@ -1105,10 +1105,10 @@ class _Restaurant extends Restaurant {
       this.isTemporarilyClosed = false,
       this.nextOpeningTime,
       this.nextClosingTime,
-      this.deliveryFee = 0.0,
+      this.deliveryFeeKobo = 0,
       this.deliveryTimeMin = 0.0,
       this.deliveryTimeMax = 0.0,
-      this.minimumOrderAmount,
+      this.minimumOrderKobo,
       this.offersDelivery = true,
       this.offersPickup = true,
       this.offersCatering = false,
@@ -1248,7 +1248,7 @@ class _Restaurant extends Restaurant {
 // ========== DELIVERY ==========
   @override
   @JsonKey()
-  final double deliveryFee;
+  final int deliveryFeeKobo;
   @override
   @JsonKey()
   final double deliveryTimeMin;
@@ -1256,7 +1256,7 @@ class _Restaurant extends Restaurant {
   @JsonKey()
   final double deliveryTimeMax;
   @override
-  final double? minimumOrderAmount;
+  final int? minimumOrderKobo;
 //required String estimatedDeliveryTime,
   @override
   @JsonKey()
@@ -1446,14 +1446,14 @@ class _Restaurant extends Restaurant {
                 other.nextOpeningTime == nextOpeningTime) &&
             (identical(other.nextClosingTime, nextClosingTime) ||
                 other.nextClosingTime == nextClosingTime) &&
-            (identical(other.deliveryFee, deliveryFee) ||
-                other.deliveryFee == deliveryFee) &&
+            (identical(other.deliveryFeeKobo, deliveryFeeKobo) ||
+                other.deliveryFeeKobo == deliveryFeeKobo) &&
             (identical(other.deliveryTimeMin, deliveryTimeMin) ||
                 other.deliveryTimeMin == deliveryTimeMin) &&
             (identical(other.deliveryTimeMax, deliveryTimeMax) ||
                 other.deliveryTimeMax == deliveryTimeMax) &&
-            (identical(other.minimumOrderAmount, minimumOrderAmount) ||
-                other.minimumOrderAmount == minimumOrderAmount) &&
+            (identical(other.minimumOrderKobo, minimumOrderKobo) ||
+                other.minimumOrderKobo == minimumOrderKobo) &&
             (identical(other.offersDelivery, offersDelivery) ||
                 other.offersDelivery == offersDelivery) &&
             (identical(other.offersPickup, offersPickup) ||
@@ -1530,10 +1530,10 @@ class _Restaurant extends Restaurant {
         isTemporarilyClosed,
         nextOpeningTime,
         nextClosingTime,
-        deliveryFee,
+        deliveryFeeKobo,
         deliveryTimeMin,
         deliveryTimeMax,
-        minimumOrderAmount,
+        minimumOrderKobo,
         offersDelivery,
         offersPickup,
         offersCatering,
@@ -1564,7 +1564,7 @@ class _Restaurant extends Restaurant {
 
   @override
   String toString() {
-    return 'Restaurant(id: $id, name: $name, slug: $slug, description: $description, imageUrl: $imageUrl, tagline: $tagline, logoUrl: $logoUrl, coverImages: $coverImages, cuisines: $cuisines, categories: $categories, priceRange: $priceRange, tags: $tags, status: $status, tier: $tier, address: $address, latitude: $latitude, longitude: $longitude, deliveryRadiusKm: $deliveryRadiusKm, openingHours: $openingHours, isOpenNow: $isOpenNow, isTemporarilyClosed: $isTemporarilyClosed, nextOpeningTime: $nextOpeningTime, nextClosingTime: $nextClosingTime, deliveryFee: $deliveryFee, deliveryTimeMin: $deliveryTimeMin, deliveryTimeMax: $deliveryTimeMax, minimumOrderAmount: $minimumOrderAmount, offersDelivery: $offersDelivery, offersPickup: $offersPickup, offersCatering: $offersCatering, orderTypes: $orderTypes, rating: $rating, reviewCount: $reviewCount, foodRating: $foodRating, deliveryRating: $deliveryRating, packagingRating: $packagingRating, dietaryOptions: $dietaryOptions, amenities: $amenities, acceptsCustomRequests: $acceptsCustomRequests, hasAlcohol: $hasAlcohol, isChain: $isChain, isSponsored: $isSponsored, acceptedPaymentMethods: $acceptedPaymentMethods, activePromotions: $activePromotions, menuCategories: $menuCategories, popularItemIds: $popularItemIds, phoneNumber: $phoneNumber, websiteUrl: $websiteUrl, email: $email, createdAt: $createdAt, updatedAt: $updatedAt, ownerId: $ownerId, reviews: $reviews)';
+    return 'Restaurant(id: $id, name: $name, slug: $slug, description: $description, imageUrl: $imageUrl, tagline: $tagline, logoUrl: $logoUrl, coverImages: $coverImages, cuisines: $cuisines, categories: $categories, priceRange: $priceRange, tags: $tags, status: $status, tier: $tier, address: $address, latitude: $latitude, longitude: $longitude, deliveryRadiusKm: $deliveryRadiusKm, openingHours: $openingHours, isOpenNow: $isOpenNow, isTemporarilyClosed: $isTemporarilyClosed, nextOpeningTime: $nextOpeningTime, nextClosingTime: $nextClosingTime, deliveryFeeKobo: $deliveryFeeKobo, deliveryTimeMin: $deliveryTimeMin, deliveryTimeMax: $deliveryTimeMax, minimumOrderKobo: $minimumOrderKobo, offersDelivery: $offersDelivery, offersPickup: $offersPickup, offersCatering: $offersCatering, orderTypes: $orderTypes, rating: $rating, reviewCount: $reviewCount, foodRating: $foodRating, deliveryRating: $deliveryRating, packagingRating: $packagingRating, dietaryOptions: $dietaryOptions, amenities: $amenities, acceptsCustomRequests: $acceptsCustomRequests, hasAlcohol: $hasAlcohol, isChain: $isChain, isSponsored: $isSponsored, acceptedPaymentMethods: $acceptedPaymentMethods, activePromotions: $activePromotions, menuCategories: $menuCategories, popularItemIds: $popularItemIds, phoneNumber: $phoneNumber, websiteUrl: $websiteUrl, email: $email, createdAt: $createdAt, updatedAt: $updatedAt, ownerId: $ownerId, reviews: $reviews)';
   }
 }
 
@@ -1600,10 +1600,10 @@ abstract mixin class _$RestaurantCopyWith<$Res>
       bool isTemporarilyClosed,
       DateTime? nextOpeningTime,
       DateTime? nextClosingTime,
-      double deliveryFee,
+      int deliveryFeeKobo,
       double deliveryTimeMin,
       double deliveryTimeMax,
-      double? minimumOrderAmount,
+      int? minimumOrderKobo,
       bool offersDelivery,
       bool offersPickup,
       bool offersCatering,
@@ -1670,10 +1670,10 @@ class __$RestaurantCopyWithImpl<$Res> implements _$RestaurantCopyWith<$Res> {
     Object? isTemporarilyClosed = null,
     Object? nextOpeningTime = freezed,
     Object? nextClosingTime = freezed,
-    Object? deliveryFee = null,
+    Object? deliveryFeeKobo = null,
     Object? deliveryTimeMin = null,
     Object? deliveryTimeMax = null,
-    Object? minimumOrderAmount = freezed,
+    Object? minimumOrderKobo = freezed,
     Object? offersDelivery = null,
     Object? offersPickup = null,
     Object? offersCatering = null,
@@ -1794,10 +1794,10 @@ class __$RestaurantCopyWithImpl<$Res> implements _$RestaurantCopyWith<$Res> {
           ? _self.nextClosingTime
           : nextClosingTime // ignore: cast_nullable_to_non_nullable
               as DateTime?,
-      deliveryFee: null == deliveryFee
-          ? _self.deliveryFee
-          : deliveryFee // ignore: cast_nullable_to_non_nullable
-              as double,
+      deliveryFeeKobo: null == deliveryFeeKobo
+          ? _self.deliveryFeeKobo
+          : deliveryFeeKobo // ignore: cast_nullable_to_non_nullable
+              as int,
       deliveryTimeMin: null == deliveryTimeMin
           ? _self.deliveryTimeMin
           : deliveryTimeMin // ignore: cast_nullable_to_non_nullable
@@ -1806,10 +1806,10 @@ class __$RestaurantCopyWithImpl<$Res> implements _$RestaurantCopyWith<$Res> {
           ? _self.deliveryTimeMax
           : deliveryTimeMax // ignore: cast_nullable_to_non_nullable
               as double,
-      minimumOrderAmount: freezed == minimumOrderAmount
-          ? _self.minimumOrderAmount
-          : minimumOrderAmount // ignore: cast_nullable_to_non_nullable
-              as double?,
+      minimumOrderKobo: freezed == minimumOrderKobo
+          ? _self.minimumOrderKobo
+          : minimumOrderKobo // ignore: cast_nullable_to_non_nullable
+              as int?,
       offersDelivery: null == offersDelivery
           ? _self.offersDelivery
           : offersDelivery // ignore: cast_nullable_to_non_nullable
