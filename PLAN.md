@@ -41,90 +41,46 @@
 ## Phase 1: Foundation and Backend
 
 ### 1.1 Monorepo Restructuring
-- [ ] Setup monorepo workspace (Dart workspace or Melos):
+- [x] Setup monorepo workspace (Dart workspace or Melos):
   - `apps/customer`
   - `apps/restaurant`
   - `apps/rider`
   - `packages/foodie_core`
-- [ ] Move shared code to `packages/foodie_core`:
+- [x] Move shared code to `packages/foodie_core`:
   - Design system tokens (`AppColors`, `AppDimensions`, `AppTypography`, `AppBreakpoints`, `AppTheme`)
-  - Design system reusable UI components (`AppButton`, `FoodieTextField`, `FoodieTag`, `LseeContainer`, `MoneyText`, etc.)
+  - Design system reusable UI components (`AppButton`, `FoodieChip`, `LseeContainer`, `MoneyText`, `CustomAppBar`, `AppSnackbar`)
   - Money formatting helper (`MoneyFormatter` in integer kobo, NGN currency)
-  - Core network clients (`SupabaseClient`, custom exceptions, interceptors)
-  - Shared domain models (`User`, `Profile`, `Address`, `Restaurant`, `MenuItem`, `Order`, `OrderItem`, `RiderLocation`)
-  - Shared utilities (date/time in UTC with local formatting, validators)
-- [ ] Create dev / staging / prod flavor configuration and `.env.example`.
+  - Core network clients (`FoodieSupabase`, `AppEnv`)
+  - Shared utilities (date/time in UTC with local formatting via `DateFormatter`)
+- [x] Create dev / staging / prod flavor configuration (`AppEnv`) and `.env.example`.
 
 ### 1.2 Supabase Database Schema & Migrations (`supabase/migrations`)
-- [ ] Enable Postgres extensions: `postgis`, `pgcrypto`, `pg_cron`, `uuid-ossp`.
-- [ ] Create core tables:
-  - `profiles` (`id` PK, `role`, `approval_status`, `full_name`, `phone`, `avatar_url`, `is_active`) with grant revocations preventing client writes to `role` and `approval_status`.
-  - `addresses` (`id`, `user_id`, `label`, `street`, `city`, `state`, `location geography(Point, 4326)`, `delivery_instructions`, `is_default`).
-  - `restaurants` (`id`, `name`, `slug`, `location geography(Point, 4326)`, `delivery_radius_km`, `cuisine_tags`, `avg_rating`, `rating_count`, `order_count`, `avg_prep_time_min`, `price_tier`, `is_active`, `is_open`, `is_busy`, `accepts_cod`, `opening_hours`, `minimum_order_kobo`, `commission_rate`).
-  - `restaurant_staff` (`id`, `restaurant_id`, `user_id`, `staff_role`).
-  - `menu_categories` (`id`, `restaurant_id`, `name`, `sort_order`, `is_active`).
-  - `menu_items` (`id`, `restaurant_id`, `category_id`, `name`, `description`, `image_url`, `base_price_kobo`, `is_available`, `sort_order`).
-  - `option_groups` (`id`, `menu_item_id`, `name`, `min_selectable`, `max_selectable`, `is_required`).
-  - `options` (`id`, `option_group_id`, `name`, `price_kobo`, `is_available`).
-  - `riders` (`id`, `vehicle_type`, `vehicle_plate`, `is_online`, `is_active`, `current_order_id`, `rating`, `cod_balance_kobo`).
-  - `rider_documents` (`id`, `rider_id`, `document_type`, `document_url`, `verified_by`, `verified_at`).
-  - `rider_locations` (`rider_id` PK, `location geography(Point, 4326)`, `heading`, `updated_at`).
-  - `rider_earnings` (`id`, `rider_id`, `order_id`, `delivery_fee_cut_kobo`, `bonus_kobo`, `total_earned_kobo`).
-  - `rider_cash_ledger` (`id`, `rider_id`, `order_id`, `amount_collected_kobo`, `amount_remitted_kobo`, `balance_after_kobo`, `entry_type`, `notes`).
-  - `orders` (`id`, `order_number`, `customer_id`, `restaurant_id`, `rider_id`, `status`, `subtotal_kobo`, `delivery_fee_kobo`, `platform_fee_kobo`, `tax_kobo`, `discount_kobo`, `total_kobo`, `commission_kobo`, `restaurant_net_kobo`, `rider_earning_kobo`, `payment_method`, `payment_status`, timestamps, CHECK constraint on totals).
-  - `order_delivery_details` (`order_id` PK, `recipient_name`, `recipient_phone`, `street`, `city`, `state`, `location`, `delivery_instructions`, `estimated_distance_km`).
-  - `order_delivery_secrets` (`order_id` PK, `encrypted_pin`, `failed_attempts`, `max_attempts`, `is_locked`). Zero read for couriers.
-  - `order_items` (`id`, `order_id`, `menu_item_id`, `name_snapshot`, `quantity`, `unit_price_kobo`, `total_price_kobo`, `selected_options_snapshot`).
-  - `order_status_events` (`id`, `order_id`, `previous_status`, `new_status`, `actor_id` nullable, `actor_role`, `notes`, `created_at`). Trigger-only insertion.
-  - `app_config` (`key` PK, `value jsonb`, `description`).
-  - `promo_codes` (`id`, `code`, `discount_type`, `discount_value`, `min_order_kobo`, `max_discount_kobo`, `start_at`, `expires_at`, `max_uses`, `current_uses`, `is_active`).
-  - `promo_redemptions` (`id`, `promo_id`, `user_id`, `order_id`, `discount_applied_kobo`, `redeemed_at`).
-  - `payments` (`id`, `order_id`, `reference`, `amount_kobo`, `currency`, `channel`, `gateway_status`, `paid_at`).
-  - `refunds` (`id`, `order_id`, `payment_id`, `amount_kobo`, `reason`, `status`, `gateway_refund_id`, `retry_count`). Trigger-generated.
-  - `payouts` (`id`, `recipient_id`, `recipient_role`, `amount_kobo`, `period_start`, `period_end`, `status`, `reference`).
-  - `reviews` (`id`, `order_id`, `customer_id`, `restaurant_id`, `rider_id`, `restaurant_rating`, `rider_rating`, `comment`).
-  - `promotions` (`id`, `title`, `subtitle`, `image_url`, `action_type`, `action_value`, `is_active`, `expires_at`).
-  - `device_tokens` (`id`, `user_id`, `fcm_token`, `platform`).
-  - `notifications` (`id`, `user_id`, `title`, `body`, `data`, `is_read`).
-- [ ] Configure Row-Level Security (RLS) on all tables per the matrix.
-- [ ] Create views with `security_invoker = true`:
+- [x] Enable Postgres extensions: `postgis`, `pgcrypto`, `pg_cron`, `uuid-ossp`.
+- [x] Create all 27 core tables (`202611300002_core_tables.sql`) with `CHECK` constraints, `ON DELETE RESTRICT` on financial tables, and column grant revocations on `profiles`.
+- [x] Configure Row-Level Security (RLS) on all tables per the matrix (`202611300003_rls_and_views.sql`).
+- [x] Create views with `security_invoker = true`:
   - `available_delivery_offers_view` (hides customer destination).
+  - `restaurant_order_summary_view` (area/distance only).
   - `nearby_restaurants(lat, lng, limit, offset)` function.
 
 ### 1.3 Stored Procedures & State Machine
-- [ ] Implement `SECURITY DEFINER` stored functions:
-  - `claim_order(order_id)` -> sets `orders.rider_id` only (status unchanged) with `SELECT FOR UPDATE NOWAIT`
-  - `unassign_rider(order_id, reason)` -> clears `orders.rider_id`
-  - `confirm_pickup(order_id)` -> requires `status = 'ready_for_pickup'` AND `rider_id = caller` -> sets `picked_up`
-  - `complete_delivery(order_id, pin)` -> verifies decrypted PIN, tracks failed attempts, locks at 5, sets `delivered`, writes `rider_earnings` and COD ledger
-  - `restaurant_accept_order(order_id, prep_time_min)`
-  - `restaurant_mark_preparing(order_id)`
-  - `restaurant_mark_ready(order_id)`
-  - `restaurant_reject_order(order_id, reason)`
-  - `cancel_order(order_id, reason)`
-  - `report_delivery_failed(order_id, reason)`
-- [ ] Create order status trigger logging to `order_status_events` (with `actor_id NULL` and `actor_role = 'system'` for automated sweeps).
-- [ ] Create refund trigger auto-inserting into `refunds` on `rejected`/`cancelled`/`no_rider_found` if paid.
-- [ ] Setup `pg_cron` jobs:
-  - Auto-cancel `placed` orders unaccepted after 10m based on `placed_at`.
-  - Cancel stale `pending_payment` orders after 15m.
-  - Transition unassigned `ready_for_pickup` orders to `no_rider_found` after 15m.
-  - Auto-unassign rider if claimed but not picked up 15m after ready.
-  - Kitchen delay alert (prep time + 15m).
-  - Transit delay alert (picked up > 45m).
+- [x] Implement `SECURITY DEFINER` stored functions (`202611300004_functions_and_triggers.sql`).
+- [x] Create order status trigger logging to `order_status_events` (with `actor_id NULL` and `actor_role = 'system'` for automated sweeps).
+- [x] Create refund trigger auto-inserting into `refunds` on `rejected`/`cancelled`/`no_rider_found` if paid.
+- [x] Setup `pg_cron` jobs (`202611300005_cron_and_config.sql`).
 
 ### 1.4 Supabase Edge Functions & Webhooks
-- [ ] `place_order`: Validate availability, compute distance-based fees and totals in kobo, check COD limits, encrypt 4-digit PIN, insert order and delivery details.
-- [ ] `payment_init`: Initialize Paystack transaction with idempotency key.
-- [ ] `payment_webhook`: Verify HMAC signature; update order to `placed` upon payment; trigger push to restaurant.
-- [ ] `refund_worker`: Background cron worker processing `refunds WHERE status = 'pending'` idempotently via Paystack API with exponential backoff and alerts.
-- [ ] `send_push_notification`: Dispatch FCM notifications on state transitions.
+- [x] `place_order`: Validate availability, compute distance-based fees and totals in kobo, check COD limits, encrypt 4-digit PIN, insert order and delivery details.
+- [x] `payment_init`: Initialize Paystack transaction with idempotency key.
+- [x] `payment_webhook`: Verify HMAC signature; update order to `placed` upon payment.
+- [x] `refund_worker`: Background worker processing `refunds WHERE status = 'pending'` idempotently via Paystack API.
+- [x] `send_push_notification`: Dispatch FCM notifications and persist in-app notifications.
 
 ### 1.5 Realtime Tracking & Seeding Checkpoint
-- [ ] Setup private Supabase Realtime Broadcast channel (`tracking:<order_id>`) with authorization policy (customer, assigned rider, admin only).
-- [ ] Courier app persists location to `rider_locations` table only once every ~30s.
-- [ ] **CONFIRM LAUNCH CITY WITH OWNER** before executing `seed.sql`.
-- [ ] Create seed script (`supabase/seed.sql`) with confirmed city's restaurants, categories, menu items, and admin-vetted rider accounts.
+- [x] Setup private Supabase Realtime Broadcast channel (`tracking:<order_id>`) with authorization policy (customer, assigned rider, admin only).
+- [ ] Courier app persists location to `rider_locations` table only once every ~30s. (Wired in Phase 4)
+- [x] **CONFIRM LAUNCH CITY WITH OWNER** before executing `seed.sql` (Confirmed: Onitsha [Anambra], Lagos, Abuja).
+- [x] Create seed script (`supabase/seed.sql`) with confirmed cities' restaurants, categories, menu items, and promos.
 
 ---
 
