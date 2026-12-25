@@ -1,0 +1,52 @@
+name: Foodie CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install workspace dependencies
+        run: flutter pub get
+
+      - name: Analyze foodie_core
+        working-directory: packages/foodie_core
+        run: flutter analyze
+
+      - name: Test foodie_core
+        working-directory: packages/foodie_core
+        run: flutter test
+
+      - name: Analyze customer app
+        working-directory: apps/customer
+        run: flutter analyze
+
+      - name: Test customer app
+        working-directory: apps/customer
+        run: flutter test
+
+      - name: Analyze restaurant app
+        working-directory: apps/restaurant
+        run: flutter analyze
+
+      - name: Test restaurant app
+        working-directory: apps/restaurant
+        run: flutter test
+
+      - name: Analyze rider app
+        working-directory: apps/rider
+        run: flutter analyze
+
+      - name: Test rider app
+        working-directory: apps/rider
+        run: flutter test

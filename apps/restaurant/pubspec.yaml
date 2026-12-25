@@ -1,0 +1,30 @@
+name: foodie_restaurant
+description: Foodie Restaurant Partner App for kitchen order and menu management.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  foodie_core:
+    path: ../../packages/foodie_core
+  flutter_riverpod: ^3.1.0
+  go_router: ^17.1.0
+  supabase_flutter: ^2.8.0
+  hive_ce: ^2.13.0
+  hive_ce_flutter: ^2.3.4
+  image_picker: ^1.2.1
+  connectivity_plus: ^7.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

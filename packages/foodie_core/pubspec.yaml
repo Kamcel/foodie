@@ -1,0 +1,24 @@
+name: foodie_core
+description: Shared design system, utilities, models, and Supabase client for Foodie apps.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.8.0
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^8.0.1
+  intl: ^0.20.2
+  supabase_flutter: ^2.8.0
+  flutter_riverpod: ^3.1.0
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.9.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
